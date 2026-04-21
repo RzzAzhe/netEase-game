@@ -1196,6 +1196,11 @@
 					}
 				});
 				
+				// 绑定搜索框输入事件（实时搜索）
+				$('#jobSearchInput').on('input', function() {
+					searchJobs();
+				});
+				
 				// 绑定表单提交
 				$('#resumeForm').submit(function(e) {
 					e.preventDefault();
@@ -1366,7 +1371,7 @@
 								</ul>
 							</div>
 							<div class="applyButton">
-								<button class="applyBtn" onclick="showApplicationForm('${job.title}')">立即申请</button>
+								<a class="applyBtn" href="apply.html?job=${encodeURIComponent(job.title)}">立即申请</a>
 							</div>
 						</div>
 					</div>
