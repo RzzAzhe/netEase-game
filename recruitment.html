@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title>人才招聘_网易游戏官网</title>
+		<meta name="keywords" content="网易游戏,网易,网游,网络游戏,在线游戏,游戏招聘,人才招聘">
+		<meta name="description" content="网易游戏诚邀您的加入！我们提供具有竞争力的薪酬、完善的福利体系和广阔的发展空间。">
+		<link rel="shortcut icon" href="img/NetEase.ico">
+		<link rel="stylesheet" href="css/NetEase_public.css" />
+		<link rel="stylesheet" href="css/NetEase.css" />
+		<script type="text/javascript" src="js/jquery.min.js" ></script>
+		<!--[if lte IE 12]><script type="text/javascript">window.location = "http://www.e0575.com/web/ie6bye/";</script><![endif]-->
+		<style>
+			#neRecruitmentBanner {
+				width: 100%;
+				height: 400px;
+				background-image: url(img/2.jpg);
+				background-position: center 0;
+				position: relative;
+				min-width: 1260px;
+			}
+			#neRecruitmentBanner .recruitmentBannerText {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				text-align: center;
+				color: #fff;
+			}
+			#neRecruitmentBanner .recruitmentBannerText h1 {
+				font-size: 48px;
+				margin-bottom: 20px;
+			}
+			#neRecruitmentBanner .recruitmentBannerText p {
+				font-size: 18px;
+			}
+			#neRecruitmentContent {
+				width: 1260px;
+				margin: 0 auto;
+				padding: 60px 0;
+				background: #F1F1F1;
+				min-height: 800px;
+			}
+			.recruitmentSection {
+				margin-bottom: 50px;
+				padding: 40px;
+				background: #fff;
+				box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+			}
+			.recruitmentSection h2 {
+				font-size: 28px;
+				color: #C80E2F;
+				margin-bottom: 20px;
+				border-left: 4px solid #C80E2F;
+				padding-left: 15px;
+			}
+			.recruitmentSection p {
+				font-size: 16px;
+				line-height: 30px;
+				color: #666;
+				text-indent: 2em;
+				margin-bottom: 15px;
+			}
+			.jobList {
+				margin-top: 20px;
+			}
+			.jobCategory {
+				margin-bottom: 30px;
+			}
+			.jobCategory h3 {
+				font-size: 20px;
+				color: #333;
+				margin-bottom: 15px;
+				padding-bottom: 10px;
+				border-bottom: 2px solid #f0f0f0;
+			}
+			.jobItem {
+				padding: 20px;
+				margin-bottom: 10px;
+				background: #f9f9f9;
+				border-radius: 5px;
+				cursor: pointer;
+				transition: all 0.3s;
+			}
+			.jobItem:hover {
+				background: #f0f0f0;
+				box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+			}
+			.jobItem h4 {
+				font-size: 18px;
+				color: #C80E2F;
+				margin-bottom: 10px;
+			}
+			.jobItem p {
+				font-size: 14px;
+				line-height: 24px;
+				color: #666;
+				text-indent: 0;
+				margin-bottom: 5px;
+			}
+			.jobItem .jobMeta {
+				font-size: 12px;
+				color: #999;
+				margin-top: 10px;
+			}
+			.jobItem .jobMeta span {
+				margin-right: 20px;
+			}
+			.applyBtn {
+				display: inline-block;
+				margin-top: 15px;
+				padding: 10px 30px;
+				background: #C80E2F;
+				color: #fff;
+				font-size: 14px;
+				border: none;
+				border-radius: 5px;
+				cursor: pointer;
+				transition: all 0.3s;
+			}
+			.applyBtn:hover {
+				background: #a80a27;
+			}
+			#applicationForm {
+				display: none;
+				margin-top: 30px;
+				padding: 30px;
+				background: #f5f5f5;
+				border-radius: 10px;
+			}
+			#applicationForm h3 {
+				font-size: 22px;
+				color: #C80E2F;
+				margin-bottom: 20px;
+			}
+			.formGroup {
+				margin-bottom: 20px;
+			}
+			.formGroup label {
+				display: block;
+				font-size: 14px;
+				color: #333;
+				margin-bottom: 8px;
+			}
+			.formGroup label span {
+				color: #C80E2F;
+				margin-right: 5px;
+			}
+			.formGroup input[type="text"],
+			.formGroup input[type="email"],
+			.formGroup input[type="tel"],
+			.formGroup select,
+			.formGroup textarea {
+				width: 100%;
+				max-width: 500px;
+				padding: 12px 15px;
+				font-size: 14px;
+				border: 1px solid #ddd;
+				border-radius: 5px;
+				box-sizing: border-box;
+				transition: all 0.3s;
+			}
+			.formGroup input[type="text"]:focus,
+			.formGroup input[type="email"]:focus,
+			.formGroup input[type="tel"]:focus,
+			.formGroup select:focus,
+			.formGroup textarea:focus {
+				border-color: #C80E2F;
+				outline: none;
+			}
+			.formGroup textarea {
+				height: 150px;
+				resize: vertical;
+			}
+			.formGroup input[type="file"] {
+				padding: 10px;
+				font-size: 14px;
+			}
+			.formActions {
+				margin-top: 30px;
+			}
+			.formActions button {
+				padding: 12px 40px;
+				font-size: 16px;
+				border: none;
+				border-radius: 5px;
+				cursor: pointer;
+				transition: all 0.3s;
+				margin-right: 15px;
+			}
+			.formActions .submitBtn {
+				background: #C80E2F;
+				color: #fff;
+			}
+			.formActions .submitBtn:hover {
+				background: #a80a27;
+			}
+			.formActions .cancelBtn {
+				background: #999;
+				color: #fff;
+			}
+			.formActions .cancelBtn:hover {
+				background: #777;
+			}
+			.welcomeIntro {
+				margin-bottom: 30px;
+			}
+			.welcomeIntro h3 {
+				font-size: 20px;
+				color: #333;
+				margin-bottom: 15px;
+			}
+			.welcomeIntro ul {
+				margin-left: 20px;
+				margin-bottom: 15px;
+			}
+			.welcomeIntro ul li {
+				font-size: 16px;
+				line-height: 28px;
+				color: #666;
+				list-style: disc;
+			}
+			.successMessage {
+				display: none;
+				padding: 40px;
+				text-align: center;
+				background: #e8f5e9;
+				border-radius: 10px;
+				margin-top: 20px;
+			}
+			.successMessage h3 {
+				font-size: 24px;
+				color: #2e7d32;
+				margin-bottom: 15px;
+			}
+			.successMessage p {
+				font-size: 16px;
+				color: #388e3c;
+				text-indent: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<!--NetEaseHead-->
+		<div id="neHead">
+			<div class="NEhContent">
+				<i class="NEhLogo"></i>
+				<ul class="NEhNav">
+					<li><a href="index.html"><i></i>首页</a><span>·</span></li>
+					<li><a href="devotion.html"><i></i>游戏，热爱才懂</a><span>·</span></li>
+					<li><a href="about.html"><i></i>关于网易游戏</a><span>·</span></li>
+					<li><a href="recruitment.html"><i></i>人才招聘</a><span>·</span></li>
+					<li><a href="service.html"><i></i>客服中心</a><span>·</span></li>
+					<li><a href="http://play.163.com/" target="_blank"><i></i>爱玩网</a></li>
+				</ul>
+				<div class="NEhBtn">
+					<i></i>
+					<!--NEhHide-->
+					<div class="NEhHide" id="NEhide">
+						<div class="NEhTit">
+							<p>游戏列表</p>
+							<ul>
+								<li><a></a>最新游戏</li>
+								<li><a></a>热门游戏</li>
+							</ul>
+						</div>
+						<div class="NEhClass">
+							<ul>
+								<li><a></a>客户端游戏</li>
+								<li><a></a>手机端游戏</li>
+							</ul>
+						</div>
+						<div class="NEhItem">
+							<ul>
+								<li>
+									<ul class="NEhClient">
+										<li>
+											<dl>
+												<dt>角色扮演</dt>
+												<dd><a href="#">梦幻西游电脑版</a><s class="S"></s></dd>
+												<dd><a href="#">新大话西游2</a><s class="S"></s></dd>
+												<dd><a href="#">西楚霸王</a><s class="T"></s></dd>
+												<dd><a href="#">大话2免费版</a></dd>
+												<dd><a href="#">新大话3免费版</a></dd>
+												<dd><a href="#">大唐无双零</a></dd>
+												<dd><a href="#">武魂2</a></dd>
+												<dd><a href="#">斩魂</a></dd>
+												<dd><a href="#">魔兽世界</a></dd>
+											</dl>
+											<dl class="NEhDls">
+												<dd><a href="#">天下3</a><s class="S"></s></dd>
+												<dd><a href="#">天谕</a><s class="T"></s></dd>
+												<dd><a href="#">新倩女幽魂</a><s class="T"></s></dd>
+												<dd><a href="#">新大话3经典版</a></dd>
+												<dd><a href="#">镇魔曲</a></dd>
+												<dd><a href="#">龙剑</a></dd>
+												<dd><a href="#">精灵传说</a></dd>
+												<dd><a href="#">新飞飞</a></dd>
+												<dd><a href="#">暗黑破坏神3</a></dd>
+											</dl>
+										</li>
+										<li>
+											<dl class="NEhDls2">
+												<dt>竞技/休闲</dt>
+												<dd><a href="#">守望先锋</a><s class="T"></s></dd>
+												<dd><a href="#">突击英雄</a><s class="T"></s></dd>
+												<dd><a href="#">夺宝联盟</a><s class="T"></s></dd>
+												<dd><a href="#">无尽战区</a><s class="T"></s></dd>
+												<dd><a href="#">战意</a><s class="T"></s></dd>
+												<dd><a href="#">战网</a></dd>
+												<dd><a href="#">风暴英雄</a></dd>
+												<dd><a href="#">星际争霸Ⅱ</a></dd>
+												<dd><a href="#">英雄三国</a></dd>
+												<dd><a href="#">炉石传说</a></dd>
+											</dl>
+										</li>
+									</ul>
+								</li>
+								<li>
+									<ul class="NEhPhone NEhClient">
+										<li>
+											<dl class="NEhDls2">
+												<dt>热门推荐</dt>
+												<dd><a href="#">梦幻西游手游</a><s class="S"></s></dd>
+												<dd><a href="#">大话西游手游</a><s class="S"></s></dd>
+												<dd><a href="#">倩女幽魂手游</a><s class="S"></s></dd>
+												<dd><a href="#">率土之滨</a><s class="S"></s></dd>
+												<dd><a href="#">Raven：掠夺者</a><s class="S"></s></dd>
+												<dd><a href="#">功夫熊猫3手游</a><s class="S"></s></dd>
+												<dd><a href="#">乱斗西游2</a><s class="S"></s></dd>
+												<dd><a href="#">梦幻西游无双版</a><s class="S"></s></dd>
+												<dd><a href="#">西游神魔决</a><s class="S"></s></dd>
+												<dd><a href="#">时空之刃</a></dd>
+												<dd><a href="#">梦想星城</a></dd>
+												<dd><a href="#">乖离性百万亚瑟王</a></dd>
+											</dl>
+										</li>
+										<li>
+											<dl>
+												<dt>新品推荐</dt>
+												<dd><a href="#">天下手游</a><s class="T"></s></dd>
+												<dd><a href="#">大话西游热血版</a><s class="T"></s></dd>
+												<dd><a href="#">阴阳师</a><s class="T"></s></dd>
+												<dd><a href="#">童话大冒险</a><s class="T"></s></dd>
+												<dd><a href="#">皇牌机娘</a><s class="T"></s></dd>
+												<dd><a href="#">大富翁9</a><s class="T"></s></dd>
+												<dd><a href="#">猫和老鼠官方手游</a></dd>
+												<dd><a href="#">妖刀少女异闻录</a></dd>
+												<dd><a href="#">坦克连</a></dd>
+												<dd><a href="#">格罗亚传奇</a></dd>
+												<dd><a href="#">实况俱乐部</a></dd>
+												<dd><a href="#">烽火王师</a></dd>
+											</dl>
+											<dl class="NEhDls1 NEhDls">
+												<dd><a href="#">Minecraft我的世界</a><s class="T"></s></dd>
+												<dd><a href="#">勇士x勇士</a><s class="T"></s></dd>
+												<dd><a href="#">大唐游仙记</a><s class="T"></s></dd>
+												<dd><a href="#">陆小凤传奇</a><s class="T"></s></dd>
+												<dd><a href="#">永恒文明</a><s class="T"></s></dd>
+												<dd><a href="#">功夫熊猫官方手游</a></dd>
+												<dd><a href="#">我朝有马</a></dd>
+												<dd><a href="#">泡泡喵海岛历险</a></dd>
+												<dd><a href="#">斩魂手游版</a></dd>
+												<dd><a href="#">城堡风暴</a></dd>
+												<dd><a href="#">命运起源</a></dd>
+												<dd><a href="#">忍者必须死2</a></dd>
+											</dl>
+											<dl class="NEhDls NEhDls2">
+												<dd><a href="#">HIT:我守护的一切</a><s class="T"></s></dd>
+												<dd><a href="#">小李飞刀</a><s class="T"></s></dd>
+												<dd><a href="#">魔法禁书目录</a><s class="T"></s></dd>
+												<dd><a href="#">劲舞团</a><s class="T"></s></dd>
+												<dd><a href="#">魂之幻影</a><s class="T"></s></dd>
+												<dd><a href="#">元气战姬学院</a><s class="T"></s></dd>
+												<dd><a href="#">天下HD</a><s class="T"></s></dd>
+												<dd><a href="#">终结者2官方手游</a></dd>
+												<dd><a href="#">迷你西游</a></dd>
+												<dd><a href="#">暴走骑士团</a></dd>
+												<dd><a href="#">三国风云传</a></dd>
+												<dd><a href="#">小时代官方游戏</a></dd>
+											</dl>
+										</li>
+									</ul>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!--Recruitment Banner-->
+		<div id="neRecruitmentBanner">
+			<div class="recruitmentBannerText">
+				<h1>人才招聘</h1>
+				<p>加入网易游戏，与游戏热爱者同行</p>
+			</div>
+		</div>
+
+		<!--Recruitment Content-->
+		<div id="neRecruitmentContent">
+			<div class="recruitmentSection">
+				<h2>欢迎加入网易游戏</h2>
+				<div class="welcomeIntro">
+					<p>网易游戏是中国领先的游戏开发与发行公司，我们拥有一支充满激情和创造力的团队。在这里，你将与优秀的游戏开发者、设计师和运营人员一起工作，共同创造世界级的游戏产品。</p>
+					<h3>我们提供：</h3>
+					<ul>
+						<li>具有竞争力的薪酬和丰厚的年终奖金</li>
+						<li>完善的五险一金和补充商业保险</li>
+						<li>年度体检和丰富的员工福利</li>
+						<li>广阔的职业发展空间和培训机会</li>
+						<li>轻松愉快的工作环境和丰富的团队活动</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="recruitmentSection">
+				<h2>热门职位</h2>
+				<div class="jobList">
+					<div class="jobCategory">
+						<h3>技术研发类</h3>
+						<div class="jobItem" data-job="游戏客户端开发工程师">
+							<h4>游戏客户端开发工程师</h4>
+							<p>负责游戏客户端功能开发，包括UI界面、游戏逻辑、性能优化等。</p>
+							<div class="jobMeta">
+								<span>工作地点：杭州</span>
+								<span>经验要求：3-5年</span>
+								<span>学历要求：本科及以上</span>
+							</div>
+							<button class="applyBtn" onclick="showApplicationForm('游戏客户端开发工程师')">立即申请</button>
+						</div>
+						<div class="jobItem" data-job="游戏服务端开发工程师">
+							<h4>游戏服务端开发工程师</h4>
+							<p>负责游戏服务端架构设计和开发，确保系统的稳定性和高性能。</p>
+							<div class="jobMeta">
+								<span>工作地点：广州</span>
+								<span>经验要求：3-5年</span>
+								<span>学历要求：本科及以上</span>
+							</div>
+							<button class="applyBtn" onclick="showApplicationForm('游戏服务端开发工程师')">立即申请</button>
+						</div>
+						<div class="jobItem" data-job="前端开发工程师">
+							<h4>前端开发工程师</h4>
+							<p>负责公司官网、活动页面等前端开发工作，追求极致的用户体验。</p>
+							<div class="jobMeta">
+								<span>工作地点：杭州</span>
+								<span>经验要求：1-3年</span>
+								<span>学历要求：本科及以上</span>
+							</div>
+							<button class="applyBtn" onclick="showApplicationForm('前端开发工程师')">立即申请</button>
+						</div>
+					</div>
+
+					<div class="jobCategory">
+						<h3>策划设计类</h3>
+						<div class="jobItem" data-job="游戏策划">
+							<h4>游戏策划</h4>
+							<p>负责游戏系统设计、数值策划、关卡设计等，将创意转化为可落地的游戏玩法。</p>
+							<div class="jobMeta">
+								<span>工作地点：上海</span>
+								<span>经验要求：2-4年</span>
+								<span>学历要求：本科及以上</span>
+							</div>
+							<button class="applyBtn" onclick="showApplicationForm('游戏策划')">立即申请</button>
+						</div>
+						<div class="jobItem" data-job="UI设计师">
+							<h4>UI设计师</h4>
+							<p>负责游戏界面设计、图标设计、动效设计等，打造精美的视觉体验。</p>
+							<div class="jobMeta">
+								<span>工作地点：广州</span>
+								<span>经验要求：1-3年</span>
+								<span>学历要求：本科及以上</span>
+							</div>
+							<button class="applyBtn" onclick="showApplicationForm('UI设计师')">立即申请</button>
+						</div>
+						<div class="jobItem" data-job="原画设计师">
+							<h4>原画设计师</h4>
+							<p>负责游戏角色、场景、道具等概念设计，创造独特的游戏美术风格。</p>
+							<div class="jobMeta">
+								<span>工作地点：杭州</span>
+								<span>经验要求：2-4年</span>
+								<span>学历要求：本科及以上</span>
+							</div>
+							<button class="applyBtn" onclick="showApplicationForm('原画设计师')">立即申请</button>
+						</div>
+					</div>
+
+					<div class="jobCategory">
+						<h3>运营市场类</h3>
+						<div class="jobItem" data-job="游戏运营专员">
+							<h4>游戏运营专员</h4>
+							<p>负责游戏日常运营、活动策划、数据分析、用户管理等工作。</p>
+							<div class="jobMeta">
+								<span>工作地点：广州</span>
+								<span>经验要求：1-2年</span>
+								<span>学历要求：本科及以上</span>
+							</div>
+							<button class="applyBtn" onclick="showApplicationForm('游戏运营专员')">立即申请</button>
+						</div>
+						<div class="jobItem" data-job="市场营销专员">
+							<h4>市场营销专员</h4>
+							<p>负责游戏市场推广、品牌建设、公关传播、渠道合作等工作。</p>
+							<div class="jobMeta">
+								<span>工作地点：上海</span>
+								<span>经验要求：2-3年</span>
+								<span>学历要求：本科及以上</span>
+							</div>
+							<button class="applyBtn" onclick="showApplicationForm('市场营销专员')">立即申请</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Application Form -->
+			<div id="applicationForm">
+				<h3>申请职位：<span id="appliedJob"></span></h3>
+				<form id="resumeForm">
+					<div class="formGroup">
+						<label><span>*</span>姓名：</label>
+						<input type="text" name="name" placeholder="请输入您的姓名" required>
+					</div>
+					<div class="formGroup">
+						<label><span>*</span>性别：</label>
+						<select name="gender" required>
+							<option value="">请选择</option>
+							<option value="男">男</option>
+							<option value="女">女</option>
+						</select>
+					</div>
+					<div class="formGroup">
+						<label><span>*</span>手机号码：</label>
+						<input type="tel" name="phone" placeholder="请输入您的手机号码" required>
+					</div>
+					<div class="formGroup">
+						<label><span>*</span>电子邮箱：</label>
+						<input type="email" name="email" placeholder="请输入您的电子邮箱" required>
+					</div>
+					<div class="formGroup">
+						<label><span>*</span>最高学历：</label>
+						<select name="education" required>
+							<option value="">请选择</option>
+							<option value="大专">大专</option>
+							<option value="本科">本科</option>
+							<option value="硕士">硕士</option>
+							<option value="博士">博士</option>
+						</select>
+					</div>
+					<div class="formGroup">
+						<label>毕业院校：</label>
+						<input type="text" name="school" placeholder="请输入您的毕业院校">
+					</div>
+					<div class="formGroup">
+						<label>工作年限：</label>
+						<select name="experience">
+							<option value="">请选择</option>
+							<option value="应届毕业生">应届毕业生</option>
+							<option value="1年以内">1年以内</option>
+							<option value="1-3年">1-3年</option>
+							<option value="3-5年">3-5年</option>
+							<option value="5年以上">5年以上</option>
+						</select>
+					</div>
+					<div class="formGroup">
+						<label><span>*</span>上传简历：</label>
+						<input type="file" name="resume" accept=".doc,.docx,.pdf,.txt" required>
+						<p style="font-size:12px;color:#999;margin-top:5px;">支持格式：doc、docx、pdf、txt，文件大小不超过10MB</p>
+					</div>
+					<div class="formGroup">
+						<label>自我介绍：</label>
+						<textarea name="introduction" placeholder="请简要介绍一下您的工作经历、项目经验或技能特长..."></textarea>
+					</div>
+					<input type="hidden" name="appliedJob" id="appliedJobInput">
+					<div class="formActions">
+						<button type="submit" class="submitBtn">提交简历</button>
+						<button type="button" class="cancelBtn" onclick="hideApplicationForm()">取消</button>
+					</div>
+				</form>
+			</div>
+
+			<!-- Success Message -->
+			<div class="successMessage" id="successMessage">
+				<h3>简历提交成功！</h3>
+				<p>感谢您投递网易游戏的职位，我们将尽快审核您的简历。</p>
+				<p>如果您的简历符合要求，HR会在3个工作日内与您联系。</p>
+			</div>
+		</div>
+
+		<!--NetEaseFooter-->
+		<div id="neFt">
+			<div class="neFooter">
+				<div class="neFdiv1">
+					<a href="#" class="neFlogo1"></a>
+					<a href="#" class="neFlogo2"></a>
+					<a href="#" class="neFlogo3"></a>
+				</div>
+				<div class="neFdiv2">
+					<span class="neFspan1">
+						<a href="#">公司简介</a><i>-</i>
+						<a href="#">客户服务</a><i>-</i>
+						<a href="#">相关法律</a><i>-</i>
+						<a href="#">网易游戏</a><i>-</i>
+						<a href="#">联系我们</a><i>-</i>
+						<a href="#">商务合作</a><i>-</i>
+						<a href="#">加入我们</a>
+					</span>
+					<span class="neFspan2">
+						<a>网易公司版权所有 ©1997-2016</a>
+						<a href="#">中国网络游戏版权保护联盟举报中心</a>
+					</span>
+				</div>
+				<p>《网络文化经营许可证》粤网文[2014]0636-236号</p>
+			</div>
+		</div>
+
+		<script>
+			function showApplicationForm(jobName) {
+				$('#appliedJob').text(jobName);
+				$('#appliedJobInput').val(jobName);
+				$('#applicationForm').show();
+				$('#successMessage').hide();
+				$('html, body').animate({
+					scrollTop: $('#applicationForm').offset().top - 120
+				}, 500);
+			}
+
+			function hideApplicationForm() {
+				$('#applicationForm').hide();
+				$('#resumeForm')[0].reset();
+			}
+
+			$(document).ready(function() {
+				$('#resumeForm').submit(function(e) {
+					e.preventDefault();
+					
+					var name = $('input[name="name"]').val();
+					var phone = $('input[name="phone"]').val();
+					var email = $('input[name="email"]').val();
+					var gender = $('select[name="gender"]').val();
+					var education = $('select[name="education"]').val();
+					var resumeFile = $('input[name="resume"]').val();
+					
+					if (!name || !phone || !email || !gender || !education || !resumeFile) {
+						alert('请填写所有必填项！');
+						return;
+					}
+					
+					var phoneRegex = /^1[3-9]\d{9}$/;
+					if (!phoneRegex.test(phone)) {
+						alert('请输入正确的手机号码！');
+						return;
+					}
+					
+					var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+					if (!emailRegex.test(email)) {
+						alert('请输入正确的电子邮箱！');
+						return;
+					}
+					
+					$('#applicationForm').hide();
+					$('#successMessage').show();
+					$('html, body').animate({
+						scrollTop: $('#successMessage').offset().top - 120
+					}, 500);
+					
+					setTimeout(function() {
+						$('#resumeForm')[0].reset();
+					}, 1000);
+				});
+			});
+		</script>
+	</body>
+</html>
