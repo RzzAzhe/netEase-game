@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title>投递简历_网易游戏官网</title>
+		<meta name="keywords" content="网易游戏,网易,网游,网络游戏,在线游戏,游戏招聘,人才招聘">
+		<meta name="description" content="网易游戏诚邀您的加入！我们提供具有竞争力的薪酬、完善的福利体系和广阔的发展空间。">
+		<link rel="shortcut icon" href="img/NetEase.ico">
+		<link rel="stylesheet" href="css/NetEase_public.css" />
+		<link rel="stylesheet" href="css/NetEase.css" />
+		<script type="text/javascript" src="js/jquery.min.js" ></script>
+		<!--[if lte IE 12]><script type="text/javascript">window.location = "http://www.e0575.com/web/ie6bye/";</script><![endif]-->
+		<style>
+			#applyBanner {
+				width: 100%;
+				height: 300px;
+				background: linear-gradient(135deg, #C80E2F 0%, #8B0A1F 100%);
+				position: relative;
+				min-width: 1260px;
+				overflow: hidden;
+			}
+			#applyBanner::before {
+				content: '';
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+			}
+			#applyBanner .applyBannerText {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				text-align: center;
+				color: #fff;
+				z-index: 1;
+			}
+			#applyBanner .applyBannerText h1 {
+				font-size: 42px;
+				margin-bottom: 15px;
+				font-weight: 600;
+				letter-spacing: 2px;
+			}
+			#applyBanner .applyBannerText p {
+				font-size: 16px;
+				opacity: 0.9;
+			}
+			#applyBanner .applyBannerText .jobTitle {
+				display: inline-block;
+				margin-top: 20px;
+				padding: 10px 30px;
+				background: rgba(255,255,255,0.15);
+				border-radius: 50px;
+				font-size: 18px;
+				font-weight: 500;
+				backdrop-filter: blur(10px);
+			}
+			
+			#applyContent {
+				width: 1260px;
+				margin: 0 auto;
+				padding: 60px 0;
+				background: #F1F1F1;
+				min-height: 800px;
+			}
+			
+			.applyContainer {
+				display: flex;
+				gap: 40px;
+			}
+			
+			.applyMain {
+				flex: 1;
+				background: #fff;
+				border-radius: 16px;
+				padding: 40px;
+				box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+			}
+			
+			.applySidebar {
+				width: 340px;
+				flex-shrink: 0;
+			}
+			
+			.sidebarCard {
+				background: #fff;
+				border-radius: 16px;
+				padding: 30px;
+				box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+				margin-bottom: 24px;
+			}
+			
+			.sidebarCard h4 {
+				font-size: 16px;
+				color: #333;
+				margin-bottom: 20px;
+				padding-bottom: 12px;
+				border-bottom: 2px solid #f5f5f5;
+				font-weight: 600;
+			}
+			
+			.jobInfoCard .jobName {
+				font-size: 22px;
+				color: #C80E2F;
+				font-weight: 600;
+				margin-bottom: 16px;
+			}
+			
+			.jobInfoCard .jobMeta {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px;
+				margin-bottom: 20px;
+			}
+			
+			.jobInfoCard .jobMeta span {
+				display: inline-flex;
+				align-items: center;
+				padding: 6px 14px;
+				background: #f8f8f8;
+				border-radius: 20px;
+				font-size: 13px;
+				color: #666;
+			}
+			
+			.jobInfoCard .jobMeta span svg {
+				width: 14px;
+				height: 14px;
+				margin-right: 6px;
+				fill: #C80E2F;
+			}
+			
+			.applyTips ul {
+				margin-left: 8px;
+			}
+			
+			.applyTips li {
+				font-size: 14px;
+				color: #666;
+				line-height: 2;
+				margin-bottom: 8px;
+				padding-left: 20px;
+				position: relative;
+			}
+			
+			.applyTips li::before {
+				content: '✓';
+				position: absolute;
+				left: 0;
+				color: #C80E2F;
+				font-weight: bold;
+			}
+			
+			.formHeader {
+				margin-bottom: 36px;
+				padding-bottom: 24px;
+				border-bottom: 2px solid #f5f5f5;
+			}
+			
+			.formHeader h3 {
+				font-size: 24px;
+				color: #333;
+				font-weight: 600;
+				margin-bottom: 8px;
+			}
+			
+			.formHeader p {
+				font-size: 14px;
+				color: #999;
+				margin: 0;
+				text-indent: 0;
+			}
+			
+			.formSection {
+				margin-bottom: 32px;
+			}
+			
+			.formSection h5 {
+				font-size: 16px;
+				color: #333;
+				margin-bottom: 20px;
+				font-weight: 600;
+				display: flex;
+				align-items: center;
+			}
+			
+			.formSection h5::before {
+				content: '';
+				display: inline-block;
+				width: 4px;
+				height: 20px;
+				background: #C80E2F;
+				border-radius: 2px;
+				margin-right: 12px;
+			}
+			
+			.formRow {
+				display: flex;
+				gap: 24px;
+				margin-bottom: 20px;
+			}
+			
+			.formGroup {
+				flex: 1;
+			}
+			
+			.formGroup.fullWidth {
+				flex: 1 1 100%;
+			}
+			
+			.formGroup label {
+				display: flex;
+				align-items: center;
+				font-size: 14px;
+				color: #333;
+				margin-bottom: 8px;
+				font-weight: 500;
+			}
+			
+			.formGroup label .required {
+				color: #C80E2F;
+				margin-left: 4px;
+				font-size: 16px;
+			}
+			
+			.formGroup label .optional {
+				color: #999;
+				margin-left: 4px;
+				font-size: 12px;
+			}
+			
+			.inputWrapper {
+				position: relative;
+			}
+			
+			.formGroup input[type="text"],
+			.formGroup input[type="email"],
+			.formGroup input[type="tel"],
+			.formGroup select {
+				width: 100%;
+				padding: 14px 16px;
+				font-size: 15px;
+				border: 2px solid #e8e8e8;
+				border-radius: 10px;
+				box-sizing: border-box;
+				transition: all 0.3s ease;
+				background: #fafafa;
+				color: #333;
+			}
+			
+			.formGroup input[type="text"]:focus,
+			.formGroup input[type="email"]:focus,
+			.formGroup input[type="tel"]:focus,
+			.formGroup select:focus {
+				border-color: #C80E2F;
+				background: #fff;
+				outline: none;
+				box-shadow: 0 0 0 3px rgba(200,14,47,0.1);
+			}
+			
+			.formGroup input[type="text"]::placeholder,
+			.formGroup input[type="email"]::placeholder,
+			.formGroup input[type="tel"]::placeholder {
+				color: #bbb;
+			}
+			
+			.formGroup select {
+				cursor: pointer;
+				appearance: none;
+				background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+				background-repeat: no-repeat;
+				background-position: right 12px center;
+				background-size: 20px;
+				padding-right: 44px;
+			}
+			
+			.formGroup textarea {
+				width: 100%;
+				min-height: 120px;
+				padding: 14px 16px;
+				font-size: 15px;
+				border: 2px solid #e8e8e8;
+				border-radius: 10px;
+				box-sizing: border-box;
+				transition: all 0.3s ease;
+				background: #fafafa;
+				color: #333;
+				resize: vertical;
+				line-height: 1.6;
+			}
+			
+			.formGroup textarea:focus {
+				border-color: #C80E2F;
+				background: #fff;
+				outline: none;
+				box-shadow: 0 0 0 3px rgba(200,14,47,0.1);
+			}
+			
+			.formGroup textarea::placeholder {
+				color: #bbb;
+			}
+			
+			.fileUploadArea {
+				border: 2px dashed #e8e8e8;
+				border-radius: 12px;
+				padding: 30px;
+				text-align: center;
+				transition: all 0.3s ease;
+				background: #fafafa;
+				cursor: pointer;
+			}
+			
+			.fileUploadArea:hover {
+				border-color: #C80E2F;
+				background: #fff5f5;
+			}
+			
+			.fileUploadArea.dragover {
+				border-color: #C80E2F;
+				background: #fff5f5;
+			}
+			
+			.fileUploadArea input[type="file"] {
+				display: none;
+			}
+			
+			.fileUploadArea .uploadIcon {
+				width: 48px;
+				height: 48px;
+				margin: 0 auto 12px;
+				background: linear-gradient(135deg, #C80E2F 0%, #8B0A1F 100%);
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			
+			.fileUploadArea .uploadIcon svg {
+				width: 24px;
+				height: 24px;
+				fill: #fff;
+			}
+			
+			.fileUploadArea p {
+				font-size: 14px;
+				color: #666;
+				margin: 0;
+				text-indent: 0;
+			}
+			
+			.fileUploadArea p.uploadText {
+				font-size: 15px;
+				color: #333;
+				font-weight: 500;
+				margin-bottom: 6px;
+			}
+			
+			.fileUploadArea p.uploadHint {
+				font-size: 12px;
+				color: #999;
+			}
+			
+			.fileNameDisplay {
+				display: none;
+				margin-top: 16px;
+				padding: 12px 16px;
+				background: #f0f9ff;
+				border-radius: 8px;
+				align-items: center;
+				gap: 10px;
+			}
+			
+			.fileNameDisplay.show {
+				display: flex;
+			}
+			
+			.fileNameDisplay .fileIcon {
+				width: 36px;
+				height: 36px;
+				background: #e8f4fd;
+				border-radius: 8px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			
+			.fileNameDisplay .fileIcon svg {
+				width: 18px;
+				height: 18px;
+				fill: #2196F3;
+			}
+			
+			.fileNameDisplay .fileInfo {
+				flex: 1;
+			}
+			
+			.fileNameDisplay .fileInfo .name {
+				font-size: 14px;
+				color: #333;
+				font-weight: 500;
+			}
+			
+			.fileNameDisplay .fileInfo .size {
+				font-size: 12px;
+				color: #999;
+			}
+			
+			.fileNameDisplay .removeBtn {
+				width: 28px;
+				height: 28px;
+				border: none;
+				background: #ffebee;
+				border-radius: 6px;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				transition: all 0.2s;
+			}
+			
+			.fileNameDisplay .removeBtn:hover {
+				background: #ffcdd2;
+			}
+			
+			.fileNameDisplay .removeBtn svg {
+				width: 16px;
+				height: 16px;
+				fill: #C80E2F;
+			}
+			
+			.formActions {
+				margin-top: 40px;
+				padding-top: 32px;
+				border-top: 2px solid #f5f5f5;
+				display: flex;
+				gap: 16px;
+			}
+			
+			.formActions button {
+				padding: 16px 48px;
+				font-size: 16px;
+				font-weight: 500;
+				border: none;
+				border-radius: 10px;
+				cursor: pointer;
+				transition: all 0.3s ease;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+			
+			.formActions .submitBtn {
+				background: linear-gradient(135deg, #C80E2F 0%, #8B0A1F 100%);
+				color: #fff;
+				box-shadow: 0 4px 12px rgba(200,14,47,0.3);
+			}
+			
+			.formActions .submitBtn:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 6px 20px rgba(200,14,47,0.4);
+			}
+			
+			.formActions .submitBtn:active {
+				transform: translateY(0);
+			}
+			
+			.formActions .backBtn {
+				background: #f5f5f5;
+				color: #666;
+			}
+			
+			.formActions .backBtn:hover {
+				background: #e8e8e8;
+				color: #333;
+			}
+			
+			.formActions .submitBtn svg,
+			.formActions .backBtn svg {
+				width: 20px;
+				height: 20px;
+			}
+			
+			.errorMessage {
+				color: #C80E2F;
+				font-size: 12px;
+				margin-top: 6px;
+				display: none;
+			}
+			
+			.errorMessage.show {
+				display: block;
+			}
+			
+			.formGroup.hasError input[type="text"],
+			.formGroup.hasError input[type="email"],
+			.formGroup.hasError input[type="tel"],
+			.formGroup.hasError select,
+			.formGroup.hasError textarea {
+				border-color: #C80E2F;
+				background: #fff5f5;
+			}
+			
+			.successPage {
+				display: none;
+				text-align: center;
+				padding: 60px 40px;
+			}
+			
+			.successPage.show {
+				display: block;
+			}
+			
+			.successPage .successIcon {
+				width: 96px;
+				height: 96px;
+				margin: 0 auto 24px;
+				background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				animation: successPop 0.5s ease-out;
+			}
+			
+			@keyframes successPop {
+				0% {
+					transform: scale(0);
+				}
+				50% {
+					transform: scale(1.1);
+				}
+				100% {
+					transform: scale(1);
+				}
+			}
+			
+			.successPage .successIcon svg {
+				width: 48px;
+				height: 48px;
+				fill: #fff;
+			}
+			
+			.successPage h3 {
+				font-size: 28px;
+				color: #333;
+				font-weight: 600;
+				margin-bottom: 12px;
+			}
+			
+			.successPage p {
+				font-size: 15px;
+				color: #666;
+				line-height: 1.8;
+				margin-bottom: 8px;
+				text-indent: 0;
+			}
+			
+			.successPage .jobApplied {
+				display: inline-block;
+				margin: 16px 0;
+				padding: 10px 24px;
+				background: #f8f8f8;
+				border-radius: 50px;
+				font-size: 14px;
+				color: #C80E2F;
+				font-weight: 500;
+			}
+			
+			.successPage .backToList {
+				display: inline-block;
+				margin-top: 24px;
+				padding: 14px 36px;
+				background: #f5f5f5;
+				color: #666;
+				font-size: 15px;
+				text-decoration: none;
+				border-radius: 10px;
+				transition: all 0.3s;
+			}
+			
+			.successPage .backToList:hover {
+				background: #C80E2F;
+				color: #fff;
+			}
+			
+			@media (max-width: 1280px) {
+				#applyBanner,
+				#applyContent {
+					min-width: 100%;
+				}
+				
+				.applyContainer {
+					flex-direction: column;
+					padding: 0 20px;
+				}
+				
+				.applySidebar {
+					width: 100%;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<!--NetEaseHead-->
+		<div id="neHead">
+			<div class="NEhContent">
+				<i class="NEhLogo"></i>
+				<ul class="NEhNav">
+					<li><a href="index.html"><i></i>首页</a><span>·</span></li>
+					<li><a href="devotion.html"><i></i>游戏，热爱才懂</a><span>·</span></li>
+					<li><a href="about.html"><i></i>关于网易游戏</a><span>·</span></li>
+					<li><a href="recruitment.html"><i></i>人才招聘</a><span>·</span></li>
+					<li><a href="service.html"><i></i>客服中心</a><span>·</span></li>
+					<li><a href="http://play.163.com/" target="_blank"><i></i>爱玩网</a></li>
+				</ul>
+				<div class="NEhBtn">
+					<i></i>
+					<!--NEhHide-->
+					<div class="NEhHide" id="NEhide">
+						<div class="NEhTit">
+							<p>游戏列表</p>
+							<ul>
+								<li><a></a>最新游戏</li>
+								<li><a></a>热门游戏</li>
+							</ul>
+						</div>
+						<div class="NEhClass">
+							<ul>
+								<li><a></a>客户端游戏</li>
+								<li><a></a>手机端游戏</li>
+							</ul>
+						</div>
+						<div class="NEhItem">
+							<ul>
+								<li>
+									<ul class="NEhClient">
+										<li>
+											<dl>
+												<dt>角色扮演</dt>
+												<dd><a href="#">梦幻西游电脑版</a><s class="S"></s></dd>
+												<dd><a href="#">新大话西游2</a><s class="S"></s></dd>
+												<dd><a href="#">西楚霸王</a><s class="T"></s></dd>
+												<dd><a href="#">大话2免费版</a></dd>
+												<dd><a href="#">新大话3免费版</a></dd>
+												<dd><a href="#">大唐无双零</a></dd>
+												<dd><a href="#">武魂2</a></dd>
+												<dd><a href="#">斩魂</a></dd>
+												<dd><a href="#">魔兽世界</a></dd>
+											</dl>
+											<dl class="NEhDls">
+												<dd><a href="#">天下3</a><s class="S"></s></dd>
+												<dd><a href="#">天谕</a><s class="T"></s></dd>
+												<dd><a href="#">新倩女幽魂</a><s class="T"></s></dd>
+												<dd><a href="#">新大话3经典版</a></dd>
+												<dd><a href="#">镇魔曲</a></dd>
+												<dd><a href="#">龙剑</a></dd>
+												<dd><a href="#">精灵传说</a></dd>
+												<dd><a href="#">新飞飞</a></dd>
+												<dd><a href="#">暗黑破坏神3</a></dd>
+											</dl>
+										</li>
+										<li>
+											<dl class="NEhDls2">
+												<dt>竞技/休闲</dt>
+												<dd><a href="#">守望先锋</a><s class="T"></s></dd>
+												<dd><a href="#">突击英雄</a><s class="T"></s></dd>
+												<dd><a href="#">夺宝联盟</a><s class="T"></s></dd>
+												<dd><a href="#">无尽战区</a><s class="T"></s></dd>
+												<dd><a href="#">战意</a><s class="T"></s></dd>
+												<dd><a href="#">战网</a></dd>
+												<dd><a href="#">风暴英雄</a></dd>
+												<dd><a href="#">星际争霸Ⅱ</a></dd>
+												<dd><a href="#">英雄三国</a></dd>
+												<dd><a href="#">炉石传说</a></dd>
+											</dl>
+										</li>
+									</ul>
+								</li>
+								<li>
+									<ul class="NEhPhone NEhClient">
+										<li>
+											<dl class="NEhDls2">
+												<dt>热门推荐</dt>
+												<dd><a href="#">梦幻西游手游</a><s class="S"></s></dd>
+												<dd><a href="#">大话西游手游</a><s class="S"></s></dd>
+												<dd><a href="#">倩女幽魂手游</a><s class="S"></s></dd>
+												<dd><a href="#">率土之滨</a><s class="S"></s></dd>
+												<dd><a href="#">Raven：掠夺者</a><s class="S"></s></dd>
+												<dd><a href="#">功夫熊猫3手游</a><s class="S"></s></dd>
+												<dd><a href="#">乱斗西游2</a><s class="S"></s></dd>
+												<dd><a href="#">梦幻西游无双版</a><s class="S"></s></dd>
+												<dd><a href="#">西游神魔决</a><s class="S"></s></dd>
+												<dd><a href="#">时空之刃</a></dd>
+												<dd><a href="#">梦想星城</a></dd>
+												<dd><a href="#">乖离性百万亚瑟王</a></dd>
+											</dl>
+										</li>
+										<li>
+											<dl>
+												<dt>新品推荐</dt>
+												<dd><a href="#">天下手游</a><s class="T"></s></dd>
+												<dd><a href="#">大话西游热血版</a><s class="T"></s></dd>
+												<dd><a href="#">阴阳师</a><s class="T"></s></dd>
+												<dd><a href="#">童话大冒险</a><s class="T"></s></dd>
+												<dd><a href="#">皇牌机娘</a><s class="T"></s></dd>
+												<dd><a href="#">大富翁9</a><s class="T"></s></dd>
+												<dd><a href="#">猫和老鼠官方手游</a></dd>
+												<dd><a href="#">妖刀少女异闻录</a></dd>
+												<dd><a href="#">坦克连</a></dd>
+												<dd><a href="#">格罗亚传奇</a></dd>
+												<dd><a href="#">实况俱乐部</a></dd>
+												<dd><a href="#">烽火王师</a></dd>
+											</dl>
+											<dl class="NEhDls1 NEhDls">
+												<dd><a href="#">Minecraft我的世界</a><s class="T"></s></dd>
+												<dd><a href="#">勇士x勇士</a><s class="T"></s></dd>
+												<dd><a href="#">大唐游仙记</a><s class="T"></s></dd>
+												<dd><a href="#">陆小凤传奇</a><s class="T"></s></dd>
+												<dd><a href="#">永恒文明</a><s class="T"></s></dd>
+												<dd><a href="#">功夫熊猫官方手游</a></dd>
+												<dd><a href="#">我朝有马</a></dd>
+												<dd><a href="#">泡泡喵海岛历险</a></dd>
+												<dd><a href="#">斩魂手游版</a></dd>
+												<dd><a href="#">城堡风暴</a></dd>
+												<dd><a href="#">命运起源</a></dd>
+												<dd><a href="#">忍者必须死2</a></dd>
+											</dl>
+											<dl class="NEhDls NEhDls2">
+												<dd><a href="#">HIT:我守护的一切</a><s class="T"></s></dd>
+												<dd><a href="#">小李飞刀</a><s class="T"></s></dd>
+												<dd><a href="#">魔法禁书目录</a><s class="T"></s></dd>
+												<dd><a href="#">劲舞团</a><s class="T"></s></dd>
+												<dd><a href="#">魂之幻影</a><s class="T"></s></dd>
+												<dd><a href="#">元气战姬学院</a><s class="T"></s></dd>
+												<dd><a href="#">天下HD</a><s class="T"></s></dd>
+												<dd><a href="#">终结者2官方手游</a></dd>
+												<dd><a href="#">迷你西游</a></dd>
+												<dd><a href="#">暴走骑士团</a></dd>
+												<dd><a href="#">三国风云传</a></dd>
+												<dd><a href="#">小时代官方游戏</a></dd>
+											</dl>
+										</li>
+									</ul>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!--Apply Banner-->
+		<div id="applyBanner">
+			<div class="applyBannerText">
+				<h1>投递简历</h1>
+				<p>加入网易游戏，与游戏热爱者同行</p>
+				<div class="jobTitle" id="jobTitleDisplay">请选择职位</div>
+			</div>
+		</div>
+
+		<!--Apply Content-->
+		<div id="applyContent">
+			<div class="applyContainer">
+				<!-- 主表单区域 -->
+				<div class="applyMain" id="formContainer">
+					<div class="formHeader">
+						<h3>填写申请信息</h3>
+						<p>请认真填写以下信息，这将有助于我们更好地了解您</p>
+					</div>
+					
+					<form id="resumeForm">
+						<!-- 个人信息 -->
+						<div class="formSection">
+							<h5>个人信息</h5>
+							<div class="formRow">
+								<div class="formGroup">
+									<label>姓名<span class="required">*</span></label>
+									<div class="inputWrapper">
+										<input type="text" name="name" placeholder="请输入您的真实姓名" required>
+									</div>
+									<div class="errorMessage">请输入您的姓名</div>
+								</div>
+								<div class="formGroup">
+									<label>性别<span class="required">*</span></label>
+									<select name="gender" required>
+										<option value="">请选择</option>
+										<option value="男">男</option>
+										<option value="女">女</option>
+									</select>
+									<div class="errorMessage">请选择您的性别</div>
+								</div>
+							</div>
+							<div class="formRow">
+								<div class="formGroup">
+									<label>手机号码<span class="required">*</span></label>
+									<input type="tel" name="phone" placeholder="请输入11位手机号码" required>
+									<div class="errorMessage">请输入正确的手机号码</div>
+								</div>
+								<div class="formGroup">
+									<label>电子邮箱<span class="required">*</span></label>
+									<input type="email" name="email" placeholder="请输入您的邮箱地址" required>
+									<div class="errorMessage">请输入正确的邮箱地址</div>
+								</div>
+							</div>
+						</div>
+						
+						<!-- 教育背景 -->
+						<div class="formSection">
+							<h5>教育背景</h5>
+							<div class="formRow">
+								<div class="formGroup">
+									<label>最高学历<span class="required">*</span></label>
+									<select name="education" required>
+										<option value="">请选择</option>
+										<option value="大专">大专</option>
+										<option value="本科">本科</option>
+										<option value="硕士">硕士</option>
+										<option value="博士">博士</option>
+									</select>
+									<div class="errorMessage">请选择您的最高学历</div>
+								</div>
+								<div class="formGroup">
+									<label>毕业院校<span class="optional">选填</span></label>
+									<input type="text" name="school" placeholder="请输入您的毕业院校">
+								</div>
+							</div>
+							<div class="formRow">
+								<div class="formGroup">
+									<label>工作年限<span class="optional">选填</span></label>
+									<select name="experience">
+										<option value="">请选择</option>
+										<option value="应届毕业生">应届毕业生</option>
+										<option value="1年以内">1年以内</option>
+										<option value="1-3年">1-3年</option>
+										<option value="3-5年">3-5年</option>
+										<option value="5年以上">5年以上</option>
+									</select>
+								</div>
+							</div>
+						</div>
+						
+						<!-- 简历上传 -->
+						<div class="formSection">
+							<h5>简历上传</h5>
+							<div class="formGroup fullWidth">
+								<label>上传简历<span class="required">*</span></label>
+								<div class="fileUploadArea" id="fileUploadArea">
+									<input type="file" name="resume" id="resumeInput" accept=".doc,.docx,.pdf,.txt" required>
+									<div class="uploadIcon">
+										<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="8 16 12 12 16 16"></polyline></svg>
+									</div>
+									<p class="uploadText">点击或拖拽文件到此处上传</p>
+									<p class="uploadHint">支持格式：doc、docx、pdf、txt，文件大小不超过10MB</p>
+								</div>
+								<div class="fileNameDisplay" id="fileNameDisplay">
+									<div class="fileIcon">
+										<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+									</div>
+									<div class="fileInfo">
+										<div class="name" id="uploadedFileName"></div>
+										<div class="size" id="uploadedFileSize"></div>
+									</div>
+									<button type="button" class="removeBtn" id="removeFileBtn">
+										<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+									</button>
+								</div>
+								<div class="errorMessage">请上传您的简历文件</div>
+							</div>
+						</div>
+						
+						<!-- 自我介绍 -->
+						<div class="formSection">
+							<h5>补充信息</h5>
+							<div class="formGroup fullWidth">
+								<label>自我介绍<span class="optional">选填</span></label>
+								<textarea name="introduction" placeholder="请简要介绍一下您的工作经历、项目经验、技能特长或其他想补充的内容..."></textarea>
+							</div>
+						</div>
+						
+						<input type="hidden" name="appliedJob" id="appliedJobInput">
+						
+						<!-- 提交按钮 -->
+						<div class="formActions">
+							<button type="submit" class="submitBtn">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+								提交申请
+							</button>
+							<button type="button" class="backBtn" onclick="location.href='recruitment.html'">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+								返回职位列表
+							</button>
+						</div>
+					</form>
+				</div>
+				
+				<!-- 成功页面 -->
+				<div class="applyMain successPage" id="successPage">
+					<div class="successIcon">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+					</div>
+					<h3>简历提交成功！</h3>
+					<div class="jobApplied">申请职位：<span id="successJobTitle"></span></div>
+					<p>感谢您投递网易游戏的职位，我们将尽快审核您的简历。</p>
+					<p>如果您的简历符合要求，HR会在3个工作日内与您联系。</p>
+					<p>如有疑问，请拨打客服热线：020-89166180</p>
+					<a href="recruitment.html" class="backToList">返回职位列表</a>
+				</div>
+				
+				<!-- 侧边栏 -->
+				<div class="applySidebar">
+					<div class="sidebarCard jobInfoCard">
+						<h4>申请职位</h4>
+						<div class="jobName" id="sidebarJobTitle">请选择职位</div>
+						<div class="jobMeta">
+							<span>
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+								<span id="sidebarLocation">--</span>
+							</span>
+							<span>
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+								<span id="sidebarExperience">--</span>
+							</span>
+							<span>
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+								<span id="sidebarSalary">--</span>
+							</span>
+						</div>
+					</div>
+					
+					<div class="sidebarCard applyTips">
+						<h4>投递须知</h4>
+						<ul>
+							<li>请确保填写的联系方式准确无误</li>
+							<li>简历文件格式支持：doc、docx、pdf、txt</li>
+							<li>单个文件大小请勿超过10MB</li>
+							<li>请使用真实姓名进行投递</li>
+							<li>我们会对您的个人信息严格保密</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!--NetEaseFooter-->
+		<div id="neFt">
+			<div class="neFooter">
+				<div class="neFdiv1">
+					<a href="#" class="neFlogo1"></a>
+					<a href="#" class="neFlogo2"></a>
+					<a href="#" class="neFlogo3"></a>
+				</div>
+				<div class="neFdiv2">
+					<span class="neFspan1">
+						<a href="#">公司简介</a><i>-</i>
+						<a href="#">客户服务</a><i>-</i>
+						<a href="#">相关法律</a><i>-</i>
+						<a href="#">网易游戏</a><i>-</i>
+						<a href="#">联系我们</a><i>-</i>
+						<a href="#">商务合作</a><i>-</i>
+						<a href="#">加入我们</a>
+					</span>
+					<span class="neFspan2">
+						<a>网易公司版权所有 ©1997-2016</a>
+						<a href="#">中国网络游戏版权保护联盟举报中心</a>
+					</span>
+				</div>
+				<p>《网络文化经营许可证》粤网文[2014]0636-236号</p>
+			</div>
+		</div>
+
+		<script>
+			var jobData = [
+				{
+					id: 1,
+					title: "游戏客户端开发工程师",
+					category: "技术研发",
+					type: "全职",
+					location: "杭州",
+					experience: "3-5年",
+					salary: "25k-40k"
+				},
+				{
+					id: 2,
+					title: "游戏服务端开发工程师",
+					category: "技术研发",
+					type: "全职",
+					location: "广州",
+					experience: "3-5年",
+					salary: "28k-45k"
+				},
+				{
+					id: 3,
+					title: "前端开发工程师",
+					category: "技术研发",
+					type: "全职",
+					location: "杭州",
+					experience: "1-3年",
+					salary: "15k-25k"
+				},
+				{
+					id: 4,
+					title: "游戏策划",
+					category: "策划设计",
+					type: "全职",
+					location: "上海",
+					experience: "2-4年",
+					salary: "20k-35k"
+				},
+				{
+					id: 5,
+					title: "UI设计师",
+					category: "策划设计",
+					type: "全职",
+					location: "广州",
+					experience: "1-3年",
+					salary: "12k-20k"
+				},
+				{
+					id: 6,
+					title: "原画设计师",
+					category: "策划设计",
+					type: "全职",
+					location: "杭州",
+					experience: "2-4年",
+					salary: "18k-30k"
+				},
+				{
+					id: 7,
+					title: "游戏运营专员",
+					category: "运营市场",
+					type: "全职",
+					location: "广州",
+					experience: "1-2年",
+					salary: "10k-15k"
+				},
+				{
+					id: 8,
+					title: "市场营销专员",
+					category: "运营市场",
+					type: "全职",
+					location: "上海",
+					experience: "2-3年",
+					salary: "15k-25k"
+				},
+				{
+					id: 9,
+					title: "产品经理",
+					category: "产品",
+					type: "全职",
+					location: "北京",
+					experience: "3-5年",
+					salary: "25k-40k"
+				},
+				{
+					id: 10,
+					title: "3D美术设计师",
+					category: "美术",
+					type: "全职",
+					location: "深圳",
+					experience: "2-4年",
+					salary: "18k-30k"
+				},
+				{
+					id: 11,
+					title: "游戏测试工程师",
+					category: "技术研发",
+					type: "全职",
+					location: "广州",
+					experience: "1-3年",
+					salary: "12k-20k"
+				},
+				{
+					id: 12,
+					title: "运营实习生",
+					category: "运营市场",
+					type: "实习",
+					location: "杭州",
+					experience: "应届",
+					salary: "150-200/天"
+				}
+			];
+			
+			var currentJob = null;
+			
+			$(document).ready(function() {
+				getJobFromUrl();
+				initFileUpload();
+				initFormValidation();
+			});
+			
+			function getJobFromUrl() {
+				var urlParams = new URLSearchParams(window.location.search);
+				var jobTitle = urlParams.get('job');
+				
+				if (jobTitle) {
+					var decodedTitle = decodeURIComponent(jobTitle);
+					var job = jobData.find(function(j) {
+						return j.title === decodedTitle;
+					});
+					
+					if (job) {
+						currentJob = job;
+						updateJobDisplay();
+					} else {
+						currentJob = { title: decodedTitle, location: '--', experience: '--', salary: '--' };
+						updateJobDisplay();
+					}
+				}
+			}
+			
+			function updateJobDisplay() {
+				if (!currentJob) return;
+				
+				$('#jobTitleDisplay').text(currentJob.title);
+				$('#sidebarJobTitle').text(currentJob.title);
+				$('#appliedJobInput').val(currentJob.title);
+				$('#sidebarLocation').text(currentJob.location);
+				$('#sidebarExperience').text(currentJob.experience);
+				$('#sidebarSalary').text(currentJob.salary);
+			}
+			
+			function initFileUpload() {
+				var uploadArea = $('#fileUploadArea');
+				var fileInput = $('#resumeInput');
+				var fileNameDisplay = $('#fileNameDisplay');
+				var uploadedFileName = $('#uploadedFileName');
+				var uploadedFileSize = $('#uploadedFileSize');
+				var removeBtn = $('#removeFileBtn');
+				
+				uploadArea.click(function() {
+					fileInput.click();
+				});
+				
+				fileInput.change(function(e) {
+					handleFileSelect(e.target.files);
+				});
+				
+				uploadArea.on('dragover', function(e) {
+					e.preventDefault();
+					uploadArea.addClass('dragover');
+				});
+				
+				uploadArea.on('dragleave', function(e) {
+					e.preventDefault();
+					uploadArea.removeClass('dragover');
+				});
+				
+				uploadArea.on('drop', function(e) {
+					e.preventDefault();
+					uploadArea.removeClass('dragover');
+					var files = e.originalEvent.dataTransfer.files;
+					handleFileSelect(files);
+				});
+				
+				removeBtn.click(function(e) {
+					e.stopPropagation();
+					fileInput.val('');
+					fileNameDisplay.removeClass('show');
+					uploadArea.show();
+				});
+				
+				function handleFileSelect(files) {
+					if (files.length > 0) {
+						var file = files[0];
+						var fileName = file.name;
+						var fileSize = formatFileSize(file.size);
+						
+						var validExtensions = ['.doc', '.docx', '.pdf', '.txt'];
+						var fileExtension = '.' + fileName.split('.').pop().toLowerCase();
+						
+						if (validExtensions.indexOf(fileExtension) === -1) {
+							alert('请上传正确格式的文件（doc、docx、pdf、txt）');
+							fileInput.val('');
+							return;
+						}
+						
+						if (file.size > 10 * 1024 * 1024) {
+							alert('文件大小不能超过10MB');
+							fileInput.val('');
+							return;
+						}
+						
+						uploadedFileName.text(fileName);
+						uploadedFileSize.text(fileSize);
+						fileNameDisplay.addClass('show');
+						uploadArea.hide();
+					}
+				}
+				
+				function formatFileSize(bytes) {
+					if (bytes < 1024) return bytes + ' B';
+					if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+					return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+				}
+			}
+			
+			function initFormValidation() {
+				$('#resumeForm').submit(function(e) {
+					e.preventDefault();
+					
+					var isValid = true;
+					
+					$('.formGroup').removeClass('hasError');
+					$('.errorMessage').removeClass('show');
+					
+					var name = $('input[name="name"]').val().trim();
+					if (!name) {
+						showError($('input[name="name"]'), '请输入您的姓名');
+						isValid = false;
+					}
+					
+					var gender = $('select[name="gender"]').val();
+					if (!gender) {
+						showError($('select[name="gender"]'), '请选择您的性别');
+						isValid = false;
+					}
+					
+					var phone = $('input[name="phone"]').val().trim();
+					var phoneRegex = /^1[3-9]\d{9}$/;
+					if (!phone || !phoneRegex.test(phone)) {
+						showError($('input[name="phone"]'), '请输入正确的手机号码');
+						isValid = false;
+					}
+					
+					var email = $('input[name="email"]').val().trim();
+					var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+					if (!email || !emailRegex.test(email)) {
+						showError($('input[name="email"]'), '请输入正确的邮箱地址');
+						isValid = false;
+					}
+					
+					var education = $('select[name="education"]').val();
+					if (!education) {
+						showError($('select[name="education"]'), '请选择您的最高学历');
+						isValid = false;
+					}
+					
+					var resumeFile = $('#resumeInput').val();
+					if (!resumeFile) {
+						var uploadGroup = $('#fileUploadArea').closest('.formGroup');
+						uploadGroup.addClass('hasError');
+						uploadGroup.find('.errorMessage').addClass('show');
+						isValid = false;
+					}
+					
+					if (!currentJob) {
+						alert('请选择要申请的职位');
+						isValid = false;
+					}
+					
+					if (isValid) {
+						showSuccess();
+					}
+				});
+				
+				function showError(input, message) {
+					var formGroup = input.closest('.formGroup');
+					formGroup.addClass('hasError');
+					formGroup.find('.errorMessage').text(message).addClass('show');
+				}
+				
+				$('input, select, textarea').on('input change', function() {
+					var formGroup = $(this).closest('.formGroup');
+					formGroup.removeClass('hasError');
+					formGroup.find('.errorMessage').removeClass('show');
+				});
+			}
+			
+			function showSuccess() {
+				$('#formContainer').hide();
+				$('#successPage').addClass('show');
+				$('#successJobTitle').text(currentJob ? currentJob.title : '');
+				
+				$('html, body').animate({
+					scrollTop: $('#applyContent').offset().top - 120
+				}, 500);
+			}
+		</script>
+	</body>
+</html>
