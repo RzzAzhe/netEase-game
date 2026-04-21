@@ -62,65 +62,289 @@
 				text-indent: 2em;
 				margin-bottom: 15px;
 			}
-			.jobList {
+			
+			/* 游戏展示区域 */
+			.gameShowcase {
+				margin-top: 30px;
+				padding: 20px;
+				background: #f9f9f9;
+				border-radius: 10px;
+			}
+			.gameShowcase h3 {
+				font-size: 20px;
+				color: #333;
+				margin-bottom: 20px;
+				text-align: center;
+			}
+			.gameList {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 20px;
+			}
+			.gameItem {
+				width: 120px;
+				text-align: center;
+				transition: all 0.3s;
+				cursor: pointer;
+			}
+			.gameItem:hover {
+				transform: translateY(-5px);
+			}
+			.gameIcon {
+				width: 80px;
+				height: 80px;
+				margin: 0 auto 10px;
+				background: #C80E2F;
+				border-radius: 15px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: #fff;
+				font-size: 24px;
+				font-weight: bold;
+				box-shadow: 0 4px 10px rgba(200,14,47,0.3);
+			}
+			.gameItem p {
+				font-size: 14px;
+				color: #333;
+				text-indent: 0;
+				margin: 0;
+				line-height: 1.4;
+			}
+			
+			/* 搜索框 */
+			.searchContainer {
+				margin-top: 30px;
+				margin-bottom: 30px;
+				display: flex;
+				justify-content: center;
+			}
+			.searchBox {
+				display: flex;
+				width: 600px;
+				border: 2px solid #C80E2F;
+				border-radius: 25px;
+				overflow: hidden;
+				background: #fff;
+			}
+			.searchBox input[type="text"] {
+				flex: 1;
+				padding: 15px 20px;
+				border: none;
+				font-size: 16px;
+				outline: none;
+			}
+			.searchBox button {
+				padding: 15px 30px;
+				background: #C80E2F;
+				color: #fff;
+				border: none;
+				font-size: 16px;
+				cursor: pointer;
+				transition: all 0.3s;
+			}
+			.searchBox button:hover {
+				background: #a80a27;
+			}
+			
+			/* 筛选和职位列表 */
+			.jobContainer {
+				display: flex;
+				gap: 30px;
 				margin-top: 20px;
 			}
-			.jobCategory {
-				margin-bottom: 30px;
+			.filterSidebar {
+				width: 280px;
+				flex-shrink: 0;
 			}
-			.jobCategory h3 {
-				font-size: 20px;
+			.filterSection {
+				background: #fff;
+				border-radius: 10px;
+				padding: 20px;
+				margin-bottom: 20px;
+				box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+			}
+			.filterSection h4 {
+				font-size: 16px;
 				color: #333;
 				margin-bottom: 15px;
 				padding-bottom: 10px;
 				border-bottom: 2px solid #f0f0f0;
 			}
-			.jobItem {
-				padding: 20px;
-				margin-bottom: 10px;
-				background: #f9f9f9;
-				border-radius: 5px;
+			.filterOptions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 10px;
+			}
+			.filterOption {
+				padding: 8px 15px;
+				background: #f5f5f5;
+				border-radius: 20px;
+				font-size: 14px;
+				color: #666;
 				cursor: pointer;
+				transition: all 0.3s;
+			}
+			.filterOption:hover, .filterOption.active {
+				background: #C80E2F;
+				color: #fff;
+			}
+			.filterReset {
+				text-align: center;
+				margin-top: 10px;
+			}
+			.filterReset button {
+				padding: 8px 20px;
+				background: #f5f5f5;
+				border: none;
+				border-radius: 5px;
+				font-size: 14px;
+				color: #666;
+				cursor: pointer;
+				transition: all 0.3s;
+			}
+			.filterReset button:hover {
+				background: #e0e0e0;
+			}
+			
+			/* 职位列表 */
+			.jobListContainer {
+				flex: 1;
+			}
+			.jobListHeader {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				margin-bottom: 20px;
+			}
+			.jobListHeader h3 {
+				font-size: 18px;
+				color: #333;
+			}
+			.jobCount {
+				font-size: 14px;
+				color: #999;
+			}
+			
+			/* 职位项 */
+			.jobItem {
+				background: #fff;
+				border-radius: 10px;
+				margin-bottom: 15px;
+				overflow: hidden;
+				box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 				transition: all 0.3s;
 			}
 			.jobItem:hover {
-				background: #f0f0f0;
-				box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+				box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 			}
-			.jobItem h4 {
+			.jobHeader {
+				padding: 20px;
+				cursor: pointer;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+			.jobInfo {
+				flex: 1;
+			}
+			.jobTitle {
 				font-size: 18px;
 				color: #C80E2F;
 				margin-bottom: 10px;
+				font-weight: bold;
 			}
-			.jobItem p {
+			.jobMeta {
+				display: flex;
+				gap: 20px;
 				font-size: 14px;
-				line-height: 24px;
+				color: #999;
+			}
+			.jobMeta span {
+				display: flex;
+				align-items: center;
+				gap: 5px;
+			}
+			.jobArrow {
+				width: 30px;
+				height: 30px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				transition: all 0.3s;
+			}
+			.jobArrow i {
+				width: 0;
+				height: 0;
+				border-left: 6px solid transparent;
+				border-right: 6px solid transparent;
+				border-top: 8px solid #C80E2F;
+			}
+			.jobItem.active .jobArrow {
+				transform: rotate(180deg);
+			}
+			
+			/* 职位详情 */
+			.jobDetails {
+				display: none;
+				padding: 0 20px 20px;
+				border-top: 1px solid #f0f0f0;
+			}
+			.jobItem.active .jobDetails {
+				display: block;
+			}
+			.jobDetailSection {
+				margin-top: 20px;
+			}
+			.jobDetailSection h5 {
+				font-size: 16px;
+				color: #333;
+				margin-bottom: 10px;
+			}
+			.jobDetailSection p, .jobDetailSection ul {
+				font-size: 14px;
+				line-height: 1.8;
 				color: #666;
 				text-indent: 0;
+			}
+			.jobDetailSection ul {
+				margin-left: 20px;
+			}
+			.jobDetailSection ul li {
 				margin-bottom: 5px;
+				list-style: disc;
 			}
-			.jobItem .jobMeta {
-				font-size: 12px;
-				color: #999;
-				margin-top: 10px;
-			}
-			.jobItem .jobMeta span {
-				margin-right: 20px;
+			.applyButton {
+				margin-top: 20px;
+				text-align: right;
 			}
 			.applyBtn {
 				display: inline-block;
-				margin-top: 15px;
-				padding: 10px 30px;
+				padding: 12px 40px;
 				background: #C80E2F;
 				color: #fff;
-				font-size: 14px;
+				font-size: 16px;
 				border: none;
-				border-radius: 5px;
+				border-radius: 25px;
 				cursor: pointer;
 				transition: all 0.3s;
+				text-decoration: none;
 			}
 			.applyBtn:hover {
 				background: #a80a27;
+				transform: translateY(-2px);
+			}
+			
+			/* 无结果提示 */
+			.noResults {
+				text-align: center;
+				padding: 60px 20px;
+				color: #999;
+			}
+			.noResults h4 {
+				font-size: 18px;
+				margin-bottom: 10px;
 			}
 			#applicationForm {
 				display: none;
@@ -413,100 +637,128 @@
 						<li>轻松愉快的工作环境和丰富的团队活动</li>
 					</ul>
 				</div>
+				
+				<!-- 网易游戏展示区域 -->
+				<div class="gameShowcase">
+					<h3>我们的游戏</h3>
+					<div class="gameList">
+						<div class="gameItem">
+							<div class="gameIcon">梦幻</div>
+							<p>梦幻西游</p>
+						</div>
+						<div class="gameItem">
+							<div class="gameIcon">大话</div>
+							<p>大话西游</p>
+						</div>
+						<div class="gameItem">
+							<div class="gameIcon">阴阳</div>
+							<p>阴阳师</p>
+						</div>
+						<div class="gameItem">
+							<div class="gameIcon">荒野</div>
+							<p>荒野行动</p>
+						</div>
+						<div class="gameItem">
+							<div class="gameIcon">率土</div>
+							<p>率土之滨</p>
+						</div>
+						<div class="gameItem">
+							<div class="gameIcon">天下</div>
+							<p>天下3</p>
+						</div>
+						<div class="gameItem">
+							<div class="gameIcon">倩女</div>
+							<p>新倩女幽魂</p>
+						</div>
+						<div class="gameItem">
+							<div class="gameIcon">天谕</div>
+							<p>天谕</p>
+						</div>
+					</div>
+				</div>
 			</div>
 
+			<!-- 搜索框 -->
+			<div class="searchContainer">
+				<div class="searchBox">
+					<input type="text" id="jobSearchInput" placeholder="搜索职位、公司、关键词...">
+					<button onclick="searchJobs()">搜索</button>
+				</div>
+			</div>
+
+			<!-- 职位筛选和列表 -->
 			<div class="recruitmentSection">
-				<h2>热门职位</h2>
-				<div class="jobList">
-					<div class="jobCategory">
-						<h3>技术研发类</h3>
-						<div class="jobItem" data-job="游戏客户端开发工程师">
-							<h4>游戏客户端开发工程师</h4>
-							<p>负责游戏客户端功能开发，包括UI界面、游戏逻辑、性能优化等。</p>
-							<div class="jobMeta">
-								<span>工作地点：杭州</span>
-								<span>经验要求：3-5年</span>
-								<span>学历要求：本科及以上</span>
+				<h2>选择岗位投递</h2>
+				<div class="jobContainer">
+					<!-- 左侧筛选条件 -->
+					<div class="filterSidebar">
+						<!-- 职业类别 -->
+						<div class="filterSection">
+							<h4>职业类别</h4>
+							<div class="filterOptions">
+								<div class="filterOption active" data-filter="category" data-value="all">全部</div>
+								<div class="filterOption" data-filter="category" data-value="技术研发">技术研发</div>
+								<div class="filterOption" data-filter="category" data-value="策划设计">策划设计</div>
+								<div class="filterOption" data-filter="category" data-value="运营市场">运营市场</div>
+								<div class="filterOption" data-filter="category" data-value="产品">产品</div>
+								<div class="filterOption" data-filter="category" data-value="美术">美术</div>
 							</div>
-							<button class="applyBtn" onclick="showApplicationForm('游戏客户端开发工程师')">立即申请</button>
 						</div>
-						<div class="jobItem" data-job="游戏服务端开发工程师">
-							<h4>游戏服务端开发工程师</h4>
-							<p>负责游戏服务端架构设计和开发，确保系统的稳定性和高性能。</p>
-							<div class="jobMeta">
-								<span>工作地点：广州</span>
-								<span>经验要求：3-5年</span>
-								<span>学历要求：本科及以上</span>
+						
+						<!-- 工作性质 -->
+						<div class="filterSection">
+							<h4>工作性质</h4>
+							<div class="filterOptions">
+								<div class="filterOption active" data-filter="type" data-value="all">全部</div>
+								<div class="filterOption" data-filter="type" data-value="全职">全职</div>
+								<div class="filterOption" data-filter="type" data-value="实习">实习</div>
+								<div class="filterOption" data-filter="type" data-value="兼职">兼职</div>
 							</div>
-							<button class="applyBtn" onclick="showApplicationForm('游戏服务端开发工程师')">立即申请</button>
 						</div>
-						<div class="jobItem" data-job="前端开发工程师">
-							<h4>前端开发工程师</h4>
-							<p>负责公司官网、活动页面等前端开发工作，追求极致的用户体验。</p>
-							<div class="jobMeta">
-								<span>工作地点：杭州</span>
-								<span>经验要求：1-3年</span>
-								<span>学历要求：本科及以上</span>
+						
+						<!-- 工作地点 -->
+						<div class="filterSection">
+							<h4>工作地点</h4>
+							<div class="filterOptions">
+								<div class="filterOption active" data-filter="location" data-value="all">全部</div>
+								<div class="filterOption" data-filter="location" data-value="杭州">杭州</div>
+								<div class="filterOption" data-filter="location" data-value="广州">广州</div>
+								<div class="filterOption" data-filter="location" data-value="上海">上海</div>
+								<div class="filterOption" data-filter="location" data-value="北京">北京</div>
+								<div class="filterOption" data-filter="location" data-value="深圳">深圳</div>
 							</div>
-							<button class="applyBtn" onclick="showApplicationForm('前端开发工程师')">立即申请</button>
 						</div>
-					</div>
-
-					<div class="jobCategory">
-						<h3>策划设计类</h3>
-						<div class="jobItem" data-job="游戏策划">
-							<h4>游戏策划</h4>
-							<p>负责游戏系统设计、数值策划、关卡设计等，将创意转化为可落地的游戏玩法。</p>
-							<div class="jobMeta">
-								<span>工作地点：上海</span>
-								<span>经验要求：2-4年</span>
-								<span>学历要求：本科及以上</span>
+						
+						<!-- 经验要求 -->
+						<div class="filterSection">
+							<h4>经验要求</h4>
+							<div class="filterOptions">
+								<div class="filterOption active" data-filter="experience" data-value="all">全部</div>
+								<div class="filterOption" data-filter="experience" data-value="应届">应届毕业生</div>
+								<div class="filterOption" data-filter="experience" data-value="1-3年">1-3年</div>
+								<div class="filterOption" data-filter="experience" data-value="3-5年">3-5年</div>
+								<div class="filterOption" data-filter="experience" data-value="5年以上">5年以上</div>
 							</div>
-							<button class="applyBtn" onclick="showApplicationForm('游戏策划')">立即申请</button>
 						</div>
-						<div class="jobItem" data-job="UI设计师">
-							<h4>UI设计师</h4>
-							<p>负责游戏界面设计、图标设计、动效设计等，打造精美的视觉体验。</p>
-							<div class="jobMeta">
-								<span>工作地点：广州</span>
-								<span>经验要求：1-3年</span>
-								<span>学历要求：本科及以上</span>
-							</div>
-							<button class="applyBtn" onclick="showApplicationForm('UI设计师')">立即申请</button>
-						</div>
-						<div class="jobItem" data-job="原画设计师">
-							<h4>原画设计师</h4>
-							<p>负责游戏角色、场景、道具等概念设计，创造独特的游戏美术风格。</p>
-							<div class="jobMeta">
-								<span>工作地点：杭州</span>
-								<span>经验要求：2-4年</span>
-								<span>学历要求：本科及以上</span>
-							</div>
-							<button class="applyBtn" onclick="showApplicationForm('原画设计师')">立即申请</button>
+						
+						<!-- 重置筛选 -->
+						<div class="filterReset">
+							<button onclick="resetFilters()">重置筛选</button>
 						</div>
 					</div>
-
-					<div class="jobCategory">
-						<h3>运营市场类</h3>
-						<div class="jobItem" data-job="游戏运营专员">
-							<h4>游戏运营专员</h4>
-							<p>负责游戏日常运营、活动策划、数据分析、用户管理等工作。</p>
-							<div class="jobMeta">
-								<span>工作地点：广州</span>
-								<span>经验要求：1-2年</span>
-								<span>学历要求：本科及以上</span>
-							</div>
-							<button class="applyBtn" onclick="showApplicationForm('游戏运营专员')">立即申请</button>
+					
+					<!-- 右侧职位列表 -->
+					<div class="jobListContainer">
+						<div class="jobListHeader">
+							<h3>职位列表</h3>
+							<span class="jobCount" id="jobCount">共 0 个职位</span>
 						</div>
-						<div class="jobItem" data-job="市场营销专员">
-							<h4>市场营销专员</h4>
-							<p>负责游戏市场推广、品牌建设、公关传播、渠道合作等工作。</p>
-							<div class="jobMeta">
-								<span>工作地点：上海</span>
-								<span>经验要求：2-3年</span>
-								<span>学历要求：本科及以上</span>
-							</div>
-							<button class="applyBtn" onclick="showApplicationForm('市场营销专员')">立即申请</button>
+						<div id="jobList">
+							<!-- 职位列表将通过JavaScript动态生成 -->
+						</div>
+						<div class="noResults" id="noResults" style="display: none;">
+							<h4>暂无符合条件的职位</h4>
+							<p>请尝试调整筛选条件或搜索关键词</p>
 						</div>
 					</div>
 				</div>
@@ -614,22 +866,337 @@
 		</div>
 
 		<script>
-			function showApplicationForm(jobName) {
-				$('#appliedJob').text(jobName);
-				$('#appliedJobInput').val(jobName);
-				$('#applicationForm').show();
-				$('#successMessage').hide();
-				$('html, body').animate({
-					scrollTop: $('#applicationForm').offset().top - 120
-				}, 500);
-			}
+			// 职位数据（固定测试数据）
+			var jobData = [
+				{
+					id: 1,
+					title: "游戏客户端开发工程师",
+					category: "技术研发",
+					type: "全职",
+					location: "杭州",
+					experience: "3-5年",
+					salary: "25k-40k",
+					description: "负责游戏客户端功能开发，包括UI界面、游戏逻辑、性能优化等。",
+					requirements: [
+						"本科及以上学历，计算机相关专业",
+						"3年以上游戏客户端开发经验",
+						"熟悉Unity或Unreal Engine引擎",
+						"熟练掌握C#或C++编程语言",
+						"有大型游戏项目经验者优先"
+					],
+					responsibilities: [
+						"负责游戏客户端功能模块的设计与开发",
+						"与策划、美术团队紧密配合，实现游戏玩法",
+						"进行性能优化，确保游戏流畅运行",
+						"解决开发过程中的技术难题",
+						"参与代码审查，维护代码质量"
+					]
+				},
+				{
+					id: 2,
+					title: "游戏服务端开发工程师",
+					category: "技术研发",
+					type: "全职",
+					location: "广州",
+					experience: "3-5年",
+					salary: "28k-45k",
+					description: "负责游戏服务端架构设计和开发，确保系统的稳定性和高性能。",
+					requirements: [
+						"本科及以上学历，计算机相关专业",
+						"3年以上服务端开发经验",
+						"熟悉Java、Go或C++编程语言",
+						"了解分布式系统设计原理",
+						"有游戏服务端开发经验者优先"
+					],
+					responsibilities: [
+						"负责游戏服务端架构设计与核心模块开发",
+						"优化服务端性能，支持高并发场景",
+						"设计并实现网络通信协议",
+						"与客户端团队协作，完成功能联调",
+						"维护线上服务稳定性"
+					]
+				},
+				{
+					id: 3,
+					title: "前端开发工程师",
+					category: "技术研发",
+					type: "全职",
+					location: "杭州",
+					experience: "1-3年",
+					salary: "15k-25k",
+					description: "负责公司官网、活动页面等前端开发工作，追求极致的用户体验。",
+					requirements: [
+						"本科及以上学历",
+						"1-3年前端开发经验",
+						"熟练掌握HTML、CSS、JavaScript",
+						"熟悉Vue或React框架",
+						"了解前端工程化和构建工具"
+					],
+					responsibilities: [
+						"负责官网及活动页面的前端开发",
+						"与设计师紧密配合，还原设计稿",
+						"优化页面性能，提升用户体验",
+						"解决不同浏览器的兼容性问题",
+						"参与前端技术方案的讨论和制定"
+					]
+				},
+				{
+					id: 4,
+					title: "游戏策划",
+					category: "策划设计",
+					type: "全职",
+					location: "上海",
+					experience: "2-4年",
+					salary: "20k-35k",
+					description: "负责游戏系统设计、数值策划、关卡设计等，将创意转化为可落地的游戏玩法。",
+					requirements: [
+						"本科及以上学历",
+						"2年以上游戏策划经验",
+						"热爱游戏，有丰富的游戏阅历",
+						"具备良好的逻辑思维和沟通能力",
+						"有完整项目经验者优先"
+					],
+					responsibilities: [
+						"负责游戏系统设计和文档编写",
+						"进行数值设计和平衡调整",
+						"设计关卡和玩法内容",
+						"与开发、美术团队沟通需求",
+						"参与游戏测试和调优"
+					]
+				},
+				{
+					id: 5,
+					title: "UI设计师",
+					category: "策划设计",
+					type: "全职",
+					location: "广州",
+					experience: "1-3年",
+					salary: "12k-20k",
+					description: "负责游戏界面设计、图标设计、动效设计等，打造精美的视觉体验。",
+					requirements: [
+						"本科及以上学历，设计相关专业",
+						"1-3年UI设计经验",
+						"熟练使用PS、AI、Sketch等设计软件",
+						"有游戏UI设计经验者优先",
+						"具备良好的审美和创意能力"
+					],
+					responsibilities: [
+						"负责游戏界面的视觉设计",
+						"设计游戏图标和UI元素",
+						"制作UI动效和交互动画",
+						"与开发团队配合，跟进还原效果",
+						"参与视觉风格的制定"
+					]
+				},
+				{
+					id: 6,
+					title: "原画设计师",
+					category: "策划设计",
+					type: "全职",
+					location: "杭州",
+					experience: "2-4年",
+					salary: "18k-30k",
+					description: "负责游戏角色、场景、道具等概念设计，创造独特的游戏美术风格。",
+					requirements: [
+						"本科及以上学历，美术相关专业",
+						"2年以上原画设计经验",
+						"扎实的美术功底和手绘能力",
+						"熟练使用数位板和绘画软件",
+						"有独特的绘画风格者优先"
+					],
+					responsibilities: [
+						"负责游戏角色、场景、道具的概念设计",
+						"制定美术风格和视觉规范",
+						"与3D美术团队配合，提供参考设计",
+						"参与美术质量把控",
+						"探索新的美术表现形式"
+					]
+				},
+				{
+					id: 7,
+					title: "游戏运营专员",
+					category: "运营市场",
+					type: "全职",
+					location: "广州",
+					experience: "1-2年",
+					salary: "10k-15k",
+					description: "负责游戏日常运营、活动策划、数据分析、用户管理等工作。",
+					requirements: [
+						"本科及以上学历",
+						"1年以上游戏运营经验",
+						"热爱游戏，了解游戏行业",
+						"具备良好的数据分析能力",
+						"有活动策划经验者优先"
+					],
+					responsibilities: [
+						"负责游戏日常运营维护",
+						"策划和执行游戏活动",
+						"分析运营数据，提出优化建议",
+						"管理用户社区，维护用户关系",
+						"与研发团队沟通需求和反馈"
+					]
+				},
+				{
+					id: 8,
+					title: "市场营销专员",
+					category: "运营市场",
+					type: "全职",
+					location: "上海",
+					experience: "2-3年",
+					salary: "15k-25k",
+					description: "负责游戏市场推广、品牌建设、公关传播、渠道合作等工作。",
+					requirements: [
+						"本科及以上学历，市场营销相关专业",
+						"2年以上游戏行业市场推广经验",
+						"熟悉游戏推广渠道和方式",
+						"具备良好的沟通和谈判能力",
+						"有成功推广案例者优先"
+					],
+					responsibilities: [
+						"制定并执行游戏市场推广计划",
+						"拓展和维护推广渠道",
+						"策划市场活动和品牌推广",
+						"分析推广效果，优化投放策略",
+						"建立和维护媒体关系"
+					]
+				},
+				{
+					id: 9,
+					title: "产品经理",
+					category: "产品",
+					type: "全职",
+					location: "北京",
+					experience: "3-5年",
+					salary: "25k-40k",
+					description: "负责游戏产品规划、需求分析、项目管理等工作，推动产品迭代。",
+					requirements: [
+						"本科及以上学历",
+						"3年以上互联网产品经理经验",
+						"有游戏产品经验者优先",
+						"具备优秀的逻辑思维和沟通能力",
+						"熟练使用产品设计工具"
+					],
+					responsibilities: [
+						"负责产品规划和 roadmap 制定",
+						"进行用户研究和需求分析",
+						"编写产品需求文档",
+						"协调开发、测试、运营等团队",
+						"跟进产品上线和迭代优化"
+					]
+				},
+				{
+					id: 10,
+					title: "3D美术设计师",
+					category: "美术",
+					type: "全职",
+					location: "深圳",
+					experience: "2-4年",
+					salary: "18k-30k",
+					description: "负责游戏3D模型制作、材质贴图、骨骼绑定等工作。",
+					requirements: [
+						"本科及以上学历，美术相关专业",
+						"2年以上3D美术制作经验",
+						"熟练使用3D Max、Maya或Blender",
+						"了解次世代制作流程",
+						"有良好的造型和审美能力"
+					],
+					responsibilities: [
+						"制作游戏3D模型和材质",
+						"进行骨骼绑定和蒙皮",
+						"优化模型性能",
+						"与原画团队配合，还原设计",
+						"参与美术质量把控"
+					]
+				},
+				{
+					id: 11,
+					title: "游戏测试工程师",
+					category: "技术研发",
+					type: "全职",
+					location: "广州",
+					experience: "1-3年",
+					salary: "12k-20k",
+					description: "负责游戏功能测试、性能测试、兼容性测试等工作，保障游戏质量。",
+					requirements: [
+						"本科及以上学历",
+						"1-3年软件测试经验",
+						"热爱游戏，了解游戏测试方法",
+						"熟悉测试流程和用例设计",
+						"有自动化测试经验者优先"
+					],
+					responsibilities: [
+						"制定测试计划和测试用例",
+						"执行功能测试、性能测试",
+						"跟踪和管理缺陷",
+						"编写测试报告",
+						"参与测试流程优化"
+					]
+				},
+				{
+					id: 12,
+					title: "运营实习生",
+					category: "运营市场",
+					type: "实习",
+					location: "杭州",
+					experience: "应届",
+					salary: "150-200/天",
+					description: "协助游戏运营团队进行日常运营工作，学习游戏运营流程。",
+					requirements: [
+						"在校大学生，本科及以上在读",
+						"热爱游戏，了解游戏行业",
+						"具备良好的沟通能力和学习能力",
+						"能保证每周3天以上实习时间",
+						"有运营相关经验者优先"
+					],
+					responsibilities: [
+						"协助进行游戏社区管理",
+						"协助策划和执行运营活动",
+						"收集和整理用户反馈",
+						"协助进行数据统计和分析",
+						"完成团队分配的其他任务"
+					]
+				}
+			];
 
-			function hideApplicationForm() {
-				$('#applicationForm').hide();
-				$('#resumeForm')[0].reset();
-			}
+			// 当前筛选条件
+			var currentFilters = {
+				category: 'all',
+				type: 'all',
+				location: 'all',
+				experience: 'all',
+				searchKeyword: ''
+			};
 
+			// 初始化页面
 			$(document).ready(function() {
+				// 渲染职位列表
+				renderJobList();
+				
+				// 绑定筛选条件点击事件
+				$('.filterOption').click(function() {
+					var filterType = $(this).data('filter');
+					var filterValue = $(this).data('value');
+					
+					// 移除同组其他选项的active
+					$(this).siblings('.filterOption').removeClass('active');
+					// 添加当前选项的active
+					$(this).addClass('active');
+					
+					// 更新筛选条件
+					currentFilters[filterType] = filterValue;
+					
+					// 重新渲染职位列表
+					renderJobList();
+				});
+				
+				// 绑定搜索框回车事件
+				$('#jobSearchInput').keypress(function(e) {
+					if (e.which === 13) {
+						searchJobs();
+					}
+				});
+				
+				// 绑定表单提交
 				$('#resumeForm').submit(function(e) {
 					e.preventDefault();
 					
@@ -668,6 +1235,160 @@
 					}, 1000);
 				});
 			});
+
+			// 搜索职位
+			function searchJobs() {
+				var keyword = $('#jobSearchInput').val().trim();
+				currentFilters.searchKeyword = keyword;
+				renderJobList();
+			}
+
+			// 重置筛选条件
+			function resetFilters() {
+				// 重置所有筛选条件为'all'
+				currentFilters = {
+					category: 'all',
+					type: 'all',
+					location: 'all',
+					experience: 'all',
+					searchKeyword: ''
+				};
+				
+				// 重置所有筛选选项的active状态
+				$('.filterOption').removeClass('active');
+				$('.filterOption[data-value="all"]').addClass('active');
+				
+				// 清空搜索框
+				$('#jobSearchInput').val('');
+				
+				// 重新渲染职位列表
+				renderJobList();
+			}
+
+			// 渲染职位列表
+			function renderJobList() {
+				var filteredJobs = jobData.filter(function(job) {
+					// 筛选职业类别
+					if (currentFilters.category !== 'all' && job.category !== currentFilters.category) {
+						return false;
+					}
+					// 筛选工作性质
+					if (currentFilters.type !== 'all' && job.type !== currentFilters.type) {
+						return false;
+					}
+					// 筛选工作地点
+					if (currentFilters.location !== 'all' && job.location !== currentFilters.location) {
+						return false;
+					}
+					// 筛选经验要求
+					if (currentFilters.experience !== 'all') {
+						if (currentFilters.experience === '应届' && job.experience !== '应届') {
+							return false;
+						} else if (currentFilters.experience !== '应届' && job.experience !== currentFilters.experience) {
+							return false;
+						}
+					}
+					// 关键词搜索
+					if (currentFilters.searchKeyword) {
+						var keyword = currentFilters.searchKeyword.toLowerCase();
+						var searchFields = [
+							job.title,
+							job.category,
+							job.location,
+							job.description,
+							job.requirements.join(' '),
+							job.responsibilities.join(' ')
+						].join(' ').toLowerCase();
+						
+						if (searchFields.indexOf(keyword) === -1) {
+							return false;
+						}
+					}
+					return true;
+				});
+
+				// 更新职位数量
+				$('#jobCount').text('共 ' + filteredJobs.length + ' 个职位');
+
+				// 渲染职位列表
+				var jobListHtml = '';
+				if (filteredJobs.length === 0) {
+					$('#jobList').html('');
+					$('#noResults').show();
+				} else {
+					$('#noResults').hide();
+					filteredJobs.forEach(function(job) {
+						jobListHtml += createJobItemHtml(job);
+					});
+					$('#jobList').html(jobListHtml);
+					
+					// 绑定职位展开/收起事件
+					$('.jobHeader').click(function() {
+						var jobItem = $(this).closest('.jobItem');
+						jobItem.toggleClass('active');
+					});
+				}
+			}
+
+			// 创建职位项HTML
+			function createJobItemHtml(job) {
+				return `
+					<div class="jobItem" data-job-id="${job.id}">
+						<div class="jobHeader">
+							<div class="jobInfo">
+								<div class="jobTitle">${job.title}</div>
+								<div class="jobMeta">
+									<span>📍 ${job.location}</span>
+									<span>💼 ${job.experience}</span>
+									<span>💰 ${job.salary}</span>
+									<span>📋 ${job.category}</span>
+								</div>
+							</div>
+							<div class="jobArrow">
+								<i></i>
+							</div>
+						</div>
+						<div class="jobDetails">
+							<div class="jobDetailSection">
+								<h5>职位描述</h5>
+								<p>${job.description}</p>
+							</div>
+							<div class="jobDetailSection">
+								<h5>岗位职责</h5>
+								<ul>
+									${job.responsibilities.map(function(item) { return '<li>' + item + '</li>'; }).join('')}
+								</ul>
+							</div>
+							<div class="jobDetailSection">
+								<h5>任职要求</h5>
+								<ul>
+									${job.requirements.map(function(item) { return '<li>' + item + '</li>'; }).join('')}
+								</ul>
+							</div>
+							<div class="applyButton">
+								<button class="applyBtn" onclick="showApplicationForm('${job.title}')">立即申请</button>
+							</div>
+						</div>
+					</div>
+				`;
+			}
+
+			// 显示申请表单
+			function showApplicationForm(jobName) {
+				$('#appliedJob').text(jobName);
+				$('#appliedJobInput').val(jobName);
+				$('#applicationForm').show();
+				$('#successMessage').hide();
+				$('html, body').animate({
+					scrollTop: $('#applicationForm').offset().top - 120
+				}, 500);
+			}
+
+			// 隐藏申请表单
+			function hideApplicationForm() {
+				$('#applicationForm').hide();
+				$('#resumeForm')[0].reset();
+			}
 		</script>
 	</body>
 </html>
