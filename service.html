@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title>客服中心_网易游戏官网</title>
+		<meta name="keywords" content="网易游戏,网易,网游,网络游戏,在线游戏,客服中心,游戏客服">
+		<meta name="description" content="网易游戏客服中心，为您提供专业的游戏支持服务。账号问题、充值问题、游戏问题，我们竭诚为您服务。">
+		<link rel="shortcut icon" href="img/NetEase.ico">
+		<link rel="stylesheet" href="css/NetEase_public.css" />
+		<link rel="stylesheet" href="css/NetEase.css" />
+		<script type="text/javascript" src="js/jquery.min.js" ></script>
+		<!--[if lte IE 12]><script type="text/javascript">window.location = "http://www.e0575.com/web/ie6bye/";</script><![endif]-->
+		<style>
+			#neServiceBanner {
+				width: 100%;
+				height: 400px;
+				background-image: url(img/4.jpg);
+				background-position: center 0;
+				position: relative;
+				min-width: 1260px;
+			}
+			#neServiceBanner .serviceBannerText {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				text-align: center;
+				color: #fff;
+			}
+			#neServiceBanner .serviceBannerText h1 {
+				font-size: 48px;
+				margin-bottom: 20px;
+			}
+			#neServiceBanner .serviceBannerText p {
+				font-size: 18px;
+			}
+			#neServiceContent {
+				width: 1260px;
+				margin: 0 auto;
+				padding: 60px 0;
+				background: #F1F1F1;
+				min-height: 800px;
+			}
+			.serviceSection {
+				margin-bottom: 50px;
+				padding: 40px;
+				background: #fff;
+				box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+			}
+			.serviceSection h2 {
+				font-size: 28px;
+				color: #C80E2F;
+				margin-bottom: 20px;
+				border-left: 4px solid #C80E2F;
+				padding-left: 15px;
+			}
+			.serviceSection p {
+				font-size: 16px;
+				line-height: 30px;
+				color: #666;
+				text-indent: 2em;
+				margin-bottom: 15px;
+			}
+			/* Chat Container */
+			.chatContainer {
+				display: flex;
+				margin-top: 30px;
+				min-height: 600px;
+			}
+			/* Quick Questions Sidebar */
+			.quickQuestions {
+				width: 300px;
+				background: #f9f9f9;
+				padding: 20px;
+				border-right: 1px solid #eee;
+			}
+			.quickQuestions h3 {
+				font-size: 18px;
+				color: #333;
+				margin-bottom: 20px;
+				padding-bottom: 10px;
+				border-bottom: 2px solid #C80E2F;
+			}
+			.quickQuestions ul {
+				margin-bottom: 25px;
+			}
+			.quickQuestions ul li {
+				padding: 12px 15px;
+				margin-bottom: 10px;
+				background: #fff;
+				border-radius: 5px;
+				cursor: pointer;
+				transition: all 0.3s;
+				font-size: 14px;
+				color: #666;
+			}
+			.quickQuestions ul li:hover {
+				background: #C80E2F;
+				color: #fff;
+			}
+			.quickQuestions .contactInfo {
+				margin-top: 30px;
+				padding: 15px;
+				background: #fff;
+				border-radius: 5px;
+			}
+			.quickQuestions .contactInfo h4 {
+				font-size: 16px;
+				color: #C80E2F;
+				margin-bottom: 15px;
+			}
+			.quickQuestions .contactInfo p {
+				font-size: 14px;
+				color: #666;
+				text-indent: 0;
+				margin-bottom: 8px;
+				line-height: 24px;
+			}
+			/* Chat Main Area */
+			.chatMain {
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+				background: #fff;
+			}
+			.chatHeader {
+				padding: 15px 20px;
+				background: #C80E2F;
+				color: #fff;
+			}
+			.chatHeader h3 {
+				font-size: 18px;
+				margin-bottom: 5px;
+			}
+			.chatHeader p {
+				font-size: 12px;
+				color: #ffd0d0;
+				text-indent: 0;
+				margin: 0;
+			}
+			.chatHeader .onlineStatus {
+				display: inline-block;
+				width: 8px;
+				height: 8px;
+				background: #4CAF50;
+				border-radius: 50%;
+				margin-right: 8px;
+				animation: pulse 2s infinite;
+			}
+			@keyframes pulse {
+				0% { opacity: 1; }
+				50% { opacity: 0.5; }
+				100% { opacity: 1; }
+			}
+			/* Chat Messages */
+			.chatMessages {
+				flex: 1;
+				overflow-y: auto;
+				padding: 20px;
+				background: #f5f5f5;
+				min-height: 400px;
+			}
+			.message {
+				margin-bottom: 20px;
+				display: flex;
+			}
+			.message.user {
+				justify-content: flex-end;
+			}
+			.message.assistant {
+				justify-content: flex-start;
+			}
+			.message .avatar {
+				width: 40px;
+				height: 40px;
+				border-radius: 50%;
+				background: #C80E2F;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: #fff;
+				font-size: 14px;
+				flex-shrink: 0;
+			}
+			.message.user .avatar {
+				background: #666;
+				order: 2;
+				margin-left: 10px;
+			}
+			.message.assistant .avatar {
+				margin-right: 10px;
+			}
+			.message .content {
+				max-width: 70%;
+				padding: 12px 16px;
+				border-radius: 10px;
+				font-size: 14px;
+				line-height: 22px;
+				word-wrap: break-word;
+			}
+			.message.user .content {
+				background: #C80E2F;
+				color: #fff;
+				border-bottom-right-radius: 2px;
+			}
+			.message.assistant .content {
+				background: #fff;
+				color: #333;
+				border-bottom-left-radius: 2px;
+				box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+			}
+			.message .time {
+				font-size: 12px;
+				color: #999;
+				margin-top: 5px;
+			}
+			.message.user .time {
+				text-align: right;
+			}
+			/* Chat Input */
+			.chatInput {
+				padding: 15px 20px;
+				background: #fff;
+				border-top: 1px solid #eee;
+			}
+			.inputWrapper {
+				display: flex;
+				gap: 10px;
+			}
+			.inputWrapper textarea {
+				flex: 1;
+				padding: 12px 15px;
+				font-size: 14px;
+				border: 1px solid #ddd;
+				border-radius: 5px;
+				resize: none;
+				height: 80px;
+				box-sizing: border-box;
+				transition: all 0.3s;
+			}
+			.inputWrapper textarea:focus {
+				border-color: #C80E2F;
+				outline: none;
+			}
+			.inputWrapper button {
+				width: 100px;
+				height: 80px;
+				background: #C80E2F;
+				color: #fff;
+				border: none;
+				border-radius: 5px;
+				font-size: 16px;
+				cursor: pointer;
+				transition: all 0.3s;
+			}
+			.inputWrapper button:hover {
+				background: #a80a27;
+			}
+			.inputWrapper button:disabled {
+				background: #ccc;
+				cursor: not-allowed;
+			}
+			/* FAQ Section */
+			.faqSection {
+				margin-top: 30px;
+			}
+			.faqSection h3 {
+				font-size: 20px;
+				color: #333;
+				margin-bottom: 20px;
+			}
+			.faqItem {
+				margin-bottom: 15px;
+				border: 1px solid #eee;
+				border-radius: 5px;
+				overflow: hidden;
+			}
+			.faqQuestion {
+				padding: 15px 20px;
+				background: #f9f9f9;
+				cursor: pointer;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				transition: all 0.3s;
+			}
+			.faqQuestion:hover {
+				background: #f0f0f0;
+			}
+			.faqQuestion span {
+				font-size: 16px;
+				color: #333;
+			}
+			.faqQuestion i {
+				width: 0;
+				height: 0;
+				border-left: 6px solid transparent;
+				border-right: 6px solid transparent;
+				border-top: 8px solid #C80E2F;
+				transition: all 0.3s;
+			}
+			.faqItem.active .faqQuestion i {
+				transform: rotate(180deg);
+			}
+			.faqAnswer {
+				padding: 0 20px;
+				max-height: 0;
+				overflow: hidden;
+				transition: all 0.3s;
+				background: #fff;
+			}
+			.faqItem.active .faqAnswer {
+				padding: 15px 20px;
+				max-height: 200px;
+			}
+			.faqAnswer p {
+				font-size: 14px;
+				color: #666;
+				text-indent: 0;
+				line-height: 24px;
+				margin: 0;
+			}
+			/* Typing Indicator */
+			.typingIndicator {
+				display: none;
+				padding: 10px 20px;
+			}
+			.typingIndicator .content {
+				background: #fff;
+				padding: 10px 15px;
+				border-radius: 10px;
+				display: inline-block;
+			}
+			.typingIndicator .dot {
+				display: inline-block;
+				width: 8px;
+				height: 8px;
+				background: #999;
+				border-radius: 50%;
+				margin-right: 3px;
+				animation: typing 1.4s infinite;
+			}
+			.typingIndicator .dot:nth-child(2) {
+				animation-delay: 0.2s;
+			}
+			.typingIndicator .dot:nth-child(3) {
+				animation-delay: 0.4s;
+			}
+			@keyframes typing {
+				0%, 60%, 100% { transform: translateY(0); }
+				30% { transform: translateY(-5px); }
+			}
+		</style>
+	</head>
+	<body>
+		<!--NetEaseHead-->
+		<div id="neHead">
+			<div class="NEhContent">
+				<i class="NEhLogo"></i>
+				<ul class="NEhNav">
+					<li><a href="index.html"><i></i>首页</a><span>·</span></li>
+					<li><a href="devotion.html"><i></i>游戏，热爱才懂</a><span>·</span></li>
+					<li><a href="about.html"><i></i>关于网易游戏</a><span>·</span></li>
+					<li><a href="recruitment.html"><i></i>人才招聘</a><span>·</span></li>
+					<li><a href="service.html"><i></i>客服中心</a><span>·</span></li>
+					<li><a href="http://play.163.com/" target="_blank"><i></i>爱玩网</a></li>
+				</ul>
+				<div class="NEhBtn">
+					<i></i>
+					<!--NEhHide-->
+					<div class="NEhHide" id="NEhide">
+						<div class="NEhTit">
+							<p>游戏列表</p>
+							<ul>
+								<li><a></a>最新游戏</li>
+								<li><a></a>热门游戏</li>
+							</ul>
+						</div>
+						<div class="NEhClass">
+							<ul>
+								<li><a></a>客户端游戏</li>
+								<li><a></a>手机端游戏</li>
+							</ul>
+						</div>
+						<div class="NEhItem">
+							<ul>
+								<li>
+									<ul class="NEhClient">
+										<li>
+											<dl>
+												<dt>角色扮演</dt>
+												<dd><a href="#">梦幻西游电脑版</a><s class="S"></s></dd>
+												<dd><a href="#">新大话西游2</a><s class="S"></s></dd>
+												<dd><a href="#">西楚霸王</a><s class="T"></s></dd>
+												<dd><a href="#">大话2免费版</a></dd>
+												<dd><a href="#">新大话3免费版</a></dd>
+												<dd><a href="#">大唐无双零</a></dd>
+												<dd><a href="#">武魂2</a></dd>
+												<dd><a href="#">斩魂</a></dd>
+												<dd><a href="#">魔兽世界</a></dd>
+											</dl>
+											<dl class="NEhDls">
+												<dd><a href="#">天下3</a><s class="S"></s></dd>
+												<dd><a href="#">天谕</a><s class="T"></s></dd>
+												<dd><a href="#">新倩女幽魂</a><s class="T"></s></dd>
+												<dd><a href="#">新大话3经典版</a></dd>
+												<dd><a href="#">镇魔曲</a></dd>
+												<dd><a href="#">龙剑</a></dd>
+												<dd><a href="#">精灵传说</a></dd>
+												<dd><a href="#">新飞飞</a></dd>
+												<dd><a href="#">暗黑破坏神3</a></dd>
+											</dl>
+										</li>
+										<li>
+											<dl class="NEhDls2">
+												<dt>竞技/休闲</dt>
+												<dd><a href="#">守望先锋</a><s class="T"></s></dd>
+												<dd><a href="#">突击英雄</a><s class="T"></s></dd>
+												<dd><a href="#">夺宝联盟</a><s class="T"></s></dd>
+												<dd><a href="#">无尽战区</a><s class="T"></s></dd>
+												<dd><a href="#">战意</a><s class="T"></s></dd>
+												<dd><a href="#">战网</a></dd>
+												<dd><a href="#">风暴英雄</a></dd>
+												<dd><a href="#">星际争霸Ⅱ</a></dd>
+												<dd><a href="#">英雄三国</a></dd>
+												<dd><a href="#">炉石传说</a></dd>
+											</dl>
+										</li>
+									</ul>
+								</li>
+								<li>
+									<ul class="NEhPhone NEhClient">
+										<li>
+											<dl class="NEhDls2">
+												<dt>热门推荐</dt>
+												<dd><a href="#">梦幻西游手游</a><s class="S"></s></dd>
+												<dd><a href="#">大话西游手游</a><s class="S"></s></dd>
+												<dd><a href="#">倩女幽魂手游</a><s class="S"></s></dd>
+												<dd><a href="#">率土之滨</a><s class="S"></s></dd>
+												<dd><a href="#">Raven：掠夺者</a><s class="S"></s></dd>
+												<dd><a href="#">功夫熊猫3手游</a><s class="S"></s></dd>
+												<dd><a href="#">乱斗西游2</a><s class="S"></s></dd>
+												<dd><a href="#">梦幻西游无双版</a><s class="S"></s></dd>
+												<dd><a href="#">西游神魔决</a><s class="S"></s></dd>
+												<dd><a href="#">时空之刃</a></dd>
+												<dd><a href="#">梦想星城</a></dd>
+												<dd><a href="#">乖离性百万亚瑟王</a></dd>
+											</dl>
+										</li>
+										<li>
+											<dl>
+												<dt>新品推荐</dt>
+												<dd><a href="#">天下手游</a><s class="T"></s></dd>
+												<dd><a href="#">大话西游热血版</a><s class="T"></s></dd>
+												<dd><a href="#">阴阳师</a><s class="T"></s></dd>
+												<dd><a href="#">童话大冒险</a><s class="T"></s></dd>
+												<dd><a href="#">皇牌机娘</a><s class="T"></s></dd>
+												<dd><a href="#">大富翁9</a><s class="T"></s></dd>
+												<dd><a href="#">猫和老鼠官方手游</a></dd>
+												<dd><a href="#">妖刀少女异闻录</a></dd>
+												<dd><a href="#">坦克连</a></dd>
+												<dd><a href="#">格罗亚传奇</a></dd>
+												<dd><a href="#">实况俱乐部</a></dd>
+												<dd><a href="#">烽火王师</a></dd>
+											</dl>
+											<dl class="NEhDls1 NEhDls">
+												<dd><a href="#">Minecraft我的世界</a><s class="T"></s></dd>
+												<dd><a href="#">勇士x勇士</a><s class="T"></s></dd>
+												<dd><a href="#">大唐游仙记</a><s class="T"></s></dd>
+												<dd><a href="#">陆小凤传奇</a><s class="T"></s></dd>
+												<dd><a href="#">永恒文明</a><s class="T"></s></dd>
+												<dd><a href="#">功夫熊猫官方手游</a></dd>
+												<dd><a href="#">我朝有马</a></dd>
+												<dd><a href="#">泡泡喵海岛历险</a></dd>
+												<dd><a href="#">斩魂手游版</a></dd>
+												<dd><a href="#">城堡风暴</a></dd>
+												<dd><a href="#">命运起源</a></dd>
+												<dd><a href="#">忍者必须死2</a></dd>
+											</dl>
+											<dl class="NEhDls NEhDls2">
+												<dd><a href="#">HIT:我守护的一切</a><s class="T"></s></dd>
+												<dd><a href="#">小李飞刀</a><s class="T"></s></dd>
+												<dd><a href="#">魔法禁书目录</a><s class="T"></s></dd>
+												<dd><a href="#">劲舞团</a><s class="T"></s></dd>
+												<dd><a href="#">魂之幻影</a><s class="T"></s></dd>
+												<dd><a href="#">元气战姬学院</a><s class="T"></s></dd>
+												<dd><a href="#">天下HD</a><s class="T"></s></dd>
+												<dd><a href="#">终结者2官方手游</a></dd>
+												<dd><a href="#">迷你西游</a></dd>
+												<dd><a href="#">暴走骑士团</a></dd>
+												<dd><a href="#">三国风云传</a></dd>
+												<dd><a href="#">小时代官方游戏</a></dd>
+											</dl>
+										</li>
+									</ul>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!--Service Banner-->
+		<div id="neServiceBanner">
+			<div class="serviceBannerText">
+				<h1>客服中心</h1>
+				<p>竭诚为您服务，解决您的游戏问题</p>
+			</div>
+		</div>
+
+		<!--Service Content-->
+		<div id="neServiceContent">
+			<div class="serviceSection">
+				<h2>欢迎使用网易游戏客服中心</h2>
+				<p>您好！欢迎来到网易游戏客服中心。我们致力于为您提供专业、高效、贴心的游戏服务。无论您遇到账号问题、充值问题还是游戏内问题，我们都将竭诚为您服务。</p>
+				<p>您可以通过以下方式获取帮助：</p>
+			</div>
+
+			<!-- Chat Section -->
+			<div class="serviceSection">
+				<h2>在线客服</h2>
+				<div class="chatContainer">
+					<!-- Quick Questions -->
+					<div class="quickQuestions">
+						<h3>常见问题</h3>
+						<ul>
+							<li onclick="sendQuickQuestion('账号忘记了怎么办？')">账号忘记了怎么办？</li>
+							<li onclick="sendQuickQuestion('密码忘记了怎么找回？')">密码忘记了怎么找回？</li>
+							<li onclick="sendQuickQuestion('游戏充值失败了怎么办？')">游戏充值失败了怎么办？</li>
+							<li onclick="sendQuickQuestion('账号被封禁了如何申诉？')">账号被封禁了如何申诉？</li>
+							<li onclick="sendQuickQuestion('游戏进不去，一直闪退')">游戏进不去，一直闪退</li>
+							<li onclick="sendQuickQuestion('如何更换绑定的手机号？')">如何更换绑定的手机号？</li>
+						</ul>
+
+						<h3>其他服务</h3>
+						<ul>
+							<li onclick="sendQuickQuestion('我想申请退款')">我想申请退款</li>
+							<li onclick="sendQuickQuestion('举报游戏内违规行为')">举报游戏内违规行为</li>
+							<li onclick="sendQuickQuestion('游戏BUG反馈')">游戏BUG反馈</li>
+							<li onclick="sendQuickQuestion('游戏建议提交')">游戏建议提交</li>
+						</ul>
+
+						<div class="contactInfo">
+							<h4>联系我们</h4>
+							<p><strong>客服热线：</strong>020-83918160</p>
+							<p><strong>服务时间：</strong>7*24小时</p>
+							<p><strong>客服邮箱：</strong>kf@163.com</p>
+						</div>
+					</div>
+
+					<!-- Chat Main -->
+					<div class="chatMain">
+						<div class="chatHeader">
+							<h3><span class="onlineStatus"></span>网易智能客服小易</h3>
+							<p>当前有 256 人在线，您可以直接提问，我会尽力为您解答。</p>
+						</div>
+
+						<!-- Chat Messages -->
+						<div class="chatMessages" id="chatMessages">
+							<!-- Welcome Message -->
+							<div class="message assistant">
+								<div class="avatar">小易</div>
+								<div>
+									<div class="content">
+										您好！我是网易游戏智能客服小易，很高兴为您服务！<br><br>
+										您可以问我关于账号问题、充值问题、游戏问题等。如果您有任何疑问，都可以直接输入问题，我会尽力为您解答。<br><br>
+										您也可以点击左侧的常见问题快速获取帮助。
+									</div>
+									<div class="time" id="welcomeTime"></div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Typing Indicator -->
+						<div class="typingIndicator" id="typingIndicator">
+							<div class="message assistant">
+								<div class="avatar">小易</div>
+								<div class="content">
+									<span class="dot"></span>
+									<span class="dot"></span>
+									<span class="dot"></span>
+								</div>
+							</div>
+						</div>
+
+						<!-- Chat Input -->
+						<div class="chatInput">
+							<div class="inputWrapper">
+								<textarea id="userInput" placeholder="请输入您的问题，按Enter发送..."></textarea>
+								<button id="sendBtn" onclick="sendMessage()">发送</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- FAQ Section -->
+			<div class="serviceSection">
+				<h2>常见问题解答</h2>
+				<div class="faqSection">
+					<div class="faqItem">
+						<div class="faqQuestion" onclick="toggleFaq(this)">
+							<span>Q: 如何找回忘记的账号？</span>
+							<i></i>
+						</div>
+						<div class="faqAnswer">
+							<p>A: 您可以通过以下方式找回账号：</p>
+							<p>1. 使用绑定的手机号登录网易账号中心；</p>
+							<p>2. 通过绑定的邮箱找回；</p>
+							<p>3. 通过游戏内角色信息找回；</p>
+							<p>4. 如以上方式都无法找回，可联系人工客服进行申诉。</p>
+						</div>
+					</div>
+
+					<div class="faqItem">
+						<div class="faqQuestion" onclick="toggleFaq(this)">
+							<span>Q: 密码忘记了怎么找回？</span>
+							<i></i>
+						</div>
+						<div class="faqAnswer">
+							<p>A: 您可以通过以下方式重置密码：</p>
+							<p>1. 访问网易账号中心，点击"忘记密码"；</p>
+							<p>2. 通过绑定的手机接收验证码重置；</p>
+							<p>3. 通过绑定的邮箱接收验证邮件重置；</p>
+							<p>4. 通过密保问题重置；</p>
+							<p>5. 如以上方式都无法使用，可提交身份验证申请人工重置。</p>
+						</div>
+					</div>
+
+					<div class="faqItem">
+						<div class="faqQuestion" onclick="toggleFaq(this)">
+							<span>Q: 充值失败了怎么办？</span>
+							<i></i>
+						</div>
+						<div class="faqAnswer">
+							<p>A: 如果充值失败，请先检查以下几点：</p>
+							<p>1. 检查网络连接是否正常；</p>
+							<p>2. 确认支付方式余额是否充足；</p>
+							<p>3. 查看支付平台是否有支付限制；</p>
+							<p>4. 如已扣款但游戏内未到账，请保留支付凭证，联系客服查询。</p>
+							<p>一般情况下，充值失败后款项会在1-3个工作日内原路退回。</p>
+						</div>
+					</div>
+
+					<div class="faqItem">
+						<div class="faqQuestion" onclick="toggleFaq(this)">
+							<span>Q: 账号被封禁了如何申诉？</span>
+							<i></i>
+						</div>
+						<div class="faqAnswer">
+							<p>A: 如果您的账号被封禁，可以通过以下方式申诉：</p>
+							<p>1. 登录网易账号中心查看封禁原因；</p>
+							<p>2. 如果认为是误封，可以在账号中心提交申诉；</p>
+							<p>3. 准备好账号相关信息（注册时间、常用登录地、角色信息等）；</p>
+							<p>4. 联系人工客服协助申诉；</p>
+							<p>5. 申诉处理时间一般为1-3个工作日，结果会通过短信或邮件通知您。</p>
+						</div>
+					</div>
+
+					<div class="faqItem">
+						<div class="faqQuestion" onclick="toggleFaq(this)">
+							<span>Q: 如何更换绑定的手机号？</span>
+							<i></i>
+						</div>
+						<div class="faqAnswer">
+							<p>A: 更换绑定手机号的方式：</p>
+							<p>1. 登录网易账号中心，进入"安全中心"；</p>
+							<p>2. 找到"绑定手机"选项，点击"更换"；</p>
+							<p>3. 如果原手机号还能使用，先验证原手机号，再绑定新手机号；</p>
+							<p>4. 如果原手机号已无法使用，可以通过密保邮箱或密保问题申请更换；</p>
+							<p>5. 如以上方式都无法使用，可提交身份验证申请人工更换。</p>
+						</div>
+					</div>
+
+					<div class="faqItem">
+						<div class="faqQuestion" onclick="toggleFaq(this)">
+							<span>Q: 游戏进不去，一直闪退怎么办？</span>
+							<i></i>
+						</div>
+						<div class="faqAnswer">
+							<p>A: 游戏闪退通常是以下原因，您可以尝试解决：</p>
+							<p>1. 检查设备配置是否满足游戏最低要求；</p>
+							<p>2. 关闭其他后台运行的应用，释放内存；</p>
+							<p>3. 清除游戏缓存或重新安装游戏；</p>
+							<p>4. 更新设备系统到最新版本；</p>
+							<p>5. 检查网络连接是否稳定；</p>
+							<p>6. 如以上方法都无效，请联系客服提交设备型号、系统版本等信息。</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!--NetEaseFooter-->
+		<div id="neFt">
+			<div class="neFooter">
+				<div class="neFdiv1">
+					<a href="#" class="neFlogo1"></a>
+					<a href="#" class="neFlogo2"></a>
+					<a href="#" class="neFlogo3"></a>
+				</div>
+				<div class="neFdiv2">
+					<span class="neFspan1">
+						<a href="#">公司简介</a><i>-</i>
+						<a href="#">客户服务</a><i>-</i>
+						<a href="#">相关法律</a><i>-</i>
+						<a href="#">网易游戏</a><i>-</i>
+						<a href="#">联系我们</a><i>-</i>
+						<a href="#">商务合作</a><i>-</i>
+						<a href="#">加入我们</a>
+					</span>
+					<span class="neFspan2">
+						<a>网易公司版权所有 ©1997-2016</a>
+						<a href="#">中国网络游戏版权保护联盟举报中心</a>
+					</span>
+				</div>
+				<p>《网络文化经营许可证》粤网文[2014]0636-236号</p>
+			</div>
+		</div>
+
+		<script>
+			// 知识库 - 模拟客服回复
+			var knowledgeBase = {
+				"账号忘记了怎么办？": "您好，忘记账号可以通过以下方式找回：<br><br>1. 使用绑定的手机号登录网易账号中心（https://reg.163.com）<br>2. 通过绑定的邮箱找回<br>3. 通过游戏内角色信息找回<br>4. 如以上方式都无法找回，可联系人工客服进行申诉，需要提供：<br>&nbsp;&nbsp;• 注册时间（大概）<br>&nbsp;&nbsp;• 常用登录地点<br>&nbsp;&nbsp;• 游戏角色名称<br>&nbsp;&nbsp;• 充值记录（如有）",
+				
+				"密码忘记了怎么找回？": "您好，忘记密码可以通过以下方式重置：<br><br>1. 访问网易账号中心（https://reg.163.com），点击\"忘记密码\"<br>2. 通过绑定的手机接收验证码重置<br>3. 通过绑定的邮箱接收验证邮件重置<br>4. 通过密保问题重置<br><br>如以上方式都无法使用，可提交身份验证申请人工重置。",
+				
+				"游戏充值失败了怎么办？": "您好，充值失败请先检查以下几点：<br><br>1. 检查网络连接是否正常<br>2. 确认支付方式余额是否充足<br>3. 查看支付平台是否有支付限制<br>4. 如已扣款但游戏内未到账，请保留支付凭证<br><br>一般情况下，充值失败后款项会在1-3个工作日内原路退回。如超过3个工作日未到账，请联系客服查询。",
+				
+				"账号被封禁了如何申诉？": "您好，账号被封禁后可以通过以下方式申诉：<br><br>1. 登录网易账号中心查看封禁原因<br>2. 如果认为是误封，可以在账号中心提交申诉<br>3. 准备好账号相关信息：<br>&nbsp;&nbsp;• 注册时间（大概）<br>&nbsp;&nbsp;• 常用登录地<br>&nbsp;&nbsp;• 角色信息<br>&nbsp;&nbsp;• 如有违规，说明情况<br><br>申诉处理时间一般为1-3个工作日，结果会通过短信或邮件通知您。",
+				
+				"游戏进不去，一直闪退": "您好，游戏闪退通常是以下原因，您可以尝试解决：<br><br>1. 检查设备配置是否满足游戏最低要求<br>2. 关闭其他后台运行的应用，释放内存<br>3. 清除游戏缓存或重新安装游戏<br>4. 更新设备系统到最新版本<br>5. 检查网络连接是否稳定<br><br>如以上方法都无效，请联系客服提交：<br>&nbsp;&nbsp;• 设备型号<br>&nbsp;&nbsp;• 系统版本<br>&nbsp;&nbsp;• 闪退发生的时间点",
+				
+				"如何更换绑定的手机号？": "您好，更换绑定手机号的方式：<br><br>1. 登录网易账号中心，进入\"安全中心\"<br>2. 找到\"绑定手机\"选项，点击\"更换\"<br>3. 如果原手机号还能使用，先验证原手机号，再绑定新手机号<br>4. 如果原手机号已无法使用，可以通过密保邮箱或密保问题申请更换<br><br>如以上方式都无法使用，可提交身份验证申请人工更换。",
+				
+				"我想申请退款": "您好，关于退款问题：<br><br>1. iOS渠道：通过App Store申请退款，登录您的Apple ID，在购买记录中找到对应订单申请<br>2. 安卓渠道：<br>&nbsp;&nbsp;• 官方渠道：联系客服，提供订单号、支付凭证<br>&nbsp;&nbsp;• 第三方渠道：联系对应渠道客服<br><br>注意：<br>&nbsp;&nbsp;• 一般只受理30天内的订单<br>&nbsp;&nbsp;• 需要提供完整的支付凭证<br>&nbsp;&nbsp;• 处理时间一般为3-7个工作日",
+				
+				"举报游戏内违规行为": "您好，举报游戏内违规行为可以通过以下方式：<br><br>1. 游戏内举报：找到违规玩家，点击头像选择\"举报\"<br>2. 截图/录像保存证据<br>3. 提供以下信息：<br>&nbsp;&nbsp;• 违规玩家的角色名称/ID<br>&nbsp;&nbsp;• 违规行为发生的时间<br>&nbsp;&nbsp;• 违规类型（骂人、作弊、外挂等）<br>&nbsp;&nbsp;• 相关证据截图/录像<br><br>我们会在收到举报后1-3个工作日内处理。",
+				
+				"游戏BUG反馈": "您好，感谢您反馈游戏BUG！请提供以下信息：<br><br>1. 游戏名称<br>2. 服务器/区服<br>3. 角色名称/ID<br>4. BUG发生的时间<br>5. BUG的具体描述<br>6. 相关截图或录像（如有）<br>7. 设备型号和系统版本<br><br>我们会尽快核实并修复，感谢您对游戏的支持！",
+				
+				"游戏建议提交": "您好，感谢您对游戏的关注！您可以通过以下方式提交建议：<br><br>1. 游戏内意见反馈入口<br>2. 官方论坛/社区发帖<br>3. 联系客服提交<br><br>提交建议时请说明：<br>&nbsp;&nbsp;• 建议的具体内容<br>&nbsp;&nbsp;• 建议的理由和预期效果<br>&nbsp;&nbsp;• 如有相关截图，请一并提供<br><br>您的建议会被我们的策划团队认真考虑，再次感谢！"
+			};
+
+			// 默认回复
+			var defaultResponses = [
+				"您好，我是智能客服小易。关于您的问题，我建议您：<br><br>1. 检查左侧常见问题，看看是否有相关解答<br>2. 点击左侧快速问题获取帮助<br>3. 如需人工服务，请拨打客服热线：020-83918160<br><br>请问还有其他问题吗？",
+				
+				"抱歉，我暂时无法理解您的问题。您可以：<br><br>• 点击左侧的常见问题快速获取帮助<br>• 拨打客服热线：020-83918160（7*24小时服务）<br>• 发送邮件到：kf@163.com<br><br>感谢您的理解与支持！",
+				
+				"您好！关于这个问题，我建议您：<br><br>1. 确认问题的具体描述<br>2. 准备好账号相关信息（如角色名、服务器等）<br>3. 联系人工客服详细咨询：020-83918160<br><br>我们会尽力为您解决问题！"
+			];
+
+			// 获取当前时间
+			function getCurrentTime() {
+				var now = new Date();
+				var hours = now.getHours().toString().padStart(2, '0');
+				var minutes = now.getMinutes().toString().padStart(2, '0');
+				return hours + ':' + minutes;
+			}
+
+			// 初始化欢迎消息时间
+			$(document).ready(function() {
+				$('#welcomeTime').text(getCurrentTime());
+			});
+
+			// 发送快捷问题
+			function sendQuickQuestion(question) {
+				$('#userInput').val(question);
+				sendMessage();
+			}
+
+			// 发送消息
+			function sendMessage() {
+				var input = $('#userInput');
+				var message = input.val().trim();
+				
+				if (!message) {
+					return;
+				}
+
+				// 添加用户消息
+				addMessage(message, 'user');
+				
+				// 清空输入框
+				input.val('');
+				
+				// 显示打字动画
+				$('#typingIndicator').show();
+				$('#chatMessages').append($('#typingIndicator'));
+				scrollToBottom();
+				
+				// 模拟延迟后回复
+				setTimeout(function() {
+					$('#typingIndicator').hide();
+					
+					// 查找知识库回复
+					var response = knowledgeBase[message];
+					
+					if (!response) {
+						// 如果没有精确匹配，尝试模糊匹配
+						for (var key in knowledgeBase) {
+							if (message.indexOf(key.replace('？', '')) > -1 || 
+							    key.replace('？', '').indexOf(message) > -1 ||
+							    message.match(/账号|密码|充值|封禁|登录|闪退|手机号|退款|举报|BUG|建议/)) {
+								// 尝试匹配相关问题
+								if (message.indexOf('账号') > -1 && message.indexOf('忘记') > -1) {
+									response = knowledgeBase['账号忘记了怎么办？'];
+								} else if (message.indexOf('密码') > -1 && message.indexOf('忘记') > -1) {
+									response = knowledgeBase['密码忘记了怎么找回？'];
+								} else if (message.indexOf('充值') > -1) {
+									response = knowledgeBase['游戏充值失败了怎么办？'];
+								} else if (message.indexOf('封禁') > -1 || message.indexOf('封号') > -1) {
+									response = knowledgeBase['账号被封禁了如何申诉？'];
+								} else if (message.indexOf('进不去') > -1 || message.indexOf('闪退') > -1 || message.indexOf('登录') > -1) {
+									response = knowledgeBase['游戏进不去，一直闪退'];
+								} else if (message.indexOf('手机') > -1 || message.indexOf('绑定') > -1) {
+									response = knowledgeBase['如何更换绑定的手机号？'];
+								} else if (message.indexOf('退款') > -1) {
+									response = knowledgeBase['我想申请退款'];
+								} else if (message.indexOf('举报') > -1) {
+									response = knowledgeBase['举报游戏内违规行为'];
+								} else if (message.indexOf('BUG') > -1 || message.indexOf('bug') > -1) {
+									response = knowledgeBase['游戏BUG反馈'];
+								} else if (message.indexOf('建议') > -1) {
+									response = knowledgeBase['游戏建议提交'];
+								}
+								break;
+							}
+						}
+					}
+					
+					// 如果还是没有匹配，使用默认回复
+					if (!response) {
+						response = defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+					}
+					
+					// 添加客服回复
+					addMessage(response, 'assistant');
+				}, 1000 + Math.random() * 1000);
+			}
+
+			// 添加消息到聊天区
+			function addMessage(content, type) {
+				var messagesDiv = $('#chatMessages');
+				var time = getCurrentTime();
+				
+				var messageHtml = '<div class="message ' + type + '">';
+				
+				if (type === 'assistant') {
+					messageHtml += '<div class="avatar">小易</div>';
+					messageHtml += '<div>';
+					messageHtml += '<div class="content">' + content + '</div>';
+					messageHtml += '<div class="time">' + time + '</div>';
+					messageHtml += '</div>';
+				} else {
+					messageHtml += '<div>';
+					messageHtml += '<div class="content">' + content + '</div>';
+					messageHtml += '<div class="time">' + time + '</div>';
+					messageHtml += '</div>';
+					messageHtml += '<div class="avatar">我</div>';
+				}
+				
+				messageHtml += '</div>';
+				
+				messagesDiv.append(messageHtml);
+				scrollToBottom();
+			}
+
+			// 滚动到底部
+			function scrollToBottom() {
+				var messagesDiv = $('#chatMessages');
+				messagesDiv.scrollTop(messagesDiv[0].scrollHeight);
+			}
+
+			// 绑定Enter键发送
+			$('#userInput').keypress(function(e) {
+				if (e.which === 13 && !e.shiftKey) {
+					e.preventDefault();
+					sendMessage();
+				}
+			});
+
+			// FAQ 展开/收起
+			function toggleFaq(element) {
+				var faqItem = $(element).closest('.faqItem');
+				
+				if (faqItem.hasClass('active')) {
+					faqItem.removeClass('active');
+				} else {
+					// 关闭其他展开的FAQ
+					$('.faqItem').removeClass('active');
+					// 展开当前FAQ
+					faqItem.addClass('active');
+				}
+			}
+		</script>
+	</body>
+</html>
